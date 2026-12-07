@@ -93,7 +93,8 @@ export function extractFarmPropTemplates(farm: Readonly<Scene3D>): FarmPropTempl
     for (let variantIndex = 0; variantIndex < FARM_PROP_VARIANTS[kind].length; variantIndex += 1) {
       const spec = FARM_PROP_VARIANTS[kind][variantIndex];
       if (spec === undefined) continue;
-      const template = createNode3D(Node3DKind, { name: `${kind}-${variantIndex}-template` });
+      const template = createNode3D(Node3DKind);
+      template.name = `${kind}-${variantIndex}-template`;
       const scaleRoot = createNode3D(Node3DKind);
       const scale = FARM_PROP_SCENE_SCALE * (spec.scaleMultiplier ?? 1);
       scaleRoot.scale.x = scale;

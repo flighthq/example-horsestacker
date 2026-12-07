@@ -18,8 +18,10 @@ import {
   addNodeChildAt,
   beginGlEffectPass,
   createBlurEffect,
+  createDebugState,
   createGlEffectState,
   createGlRenderState,
+  createLogState,
   createVignetteEffect,
   enableFlightDiagnostics,
   endGlEffectPass,
@@ -90,7 +92,7 @@ export function createSceneRenderer(viewer: HTMLElement): SceneRenderer {
       pixelRatio: initialPixelRatio,
     },
   );
-  if (import.meta.env.DEV) enableFlightDiagnostics(renderState);
+  if (import.meta.env.DEV) enableFlightDiagnostics(createDebugState(), createLogState(), renderState);
   registerGlBlurEffect(renderState);
   registerGlVignetteEffect(renderState);
   const pipeline = createGlEffectState(renderState, {

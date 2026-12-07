@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, RwLock};
 
+use flight_sdk::materials::pbr_materials::create_standard_pbr_material;
 use flight_sdk::{
     EulerOrder, Material3D, MaterialAlphaMode, Node3DFields, NodeRef, PointLight, Ref,
     Scene3DMaterialOverride, StandardPbrMaterial, add_node_child, as_node3d_ref, create_mesh,
@@ -42,7 +43,7 @@ pub fn create_landing_indicator(
     preview_layer: NodeRef,
     indicator_light: Ref<PointLight>,
 ) -> LandingIndicator {
-    let mut ghost_material = StandardPbrMaterial::new();
+    let mut ghost_material = create_standard_pbr_material();
     ghost_material.alpha_mode = MaterialAlphaMode::Opaque;
     ghost_material.base_color = 0xe2b83fff;
     ghost_material.double_sided = true;
@@ -52,7 +53,7 @@ pub fn create_landing_indicator(
     ghost_material.roughness = 0.38;
     let ghost_material: Ref<dyn Material3D> = Arc::new(RwLock::new(ghost_material));
 
-    let mut halo_material = StandardPbrMaterial::new();
+    let mut halo_material = create_standard_pbr_material();
     halo_material.alpha_mode = MaterialAlphaMode::Blend;
     halo_material.base_color = 0xf5d36aff;
     halo_material.double_sided = true;

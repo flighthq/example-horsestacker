@@ -101,10 +101,12 @@ export function createSceneGraph(): SceneGraph {
 
   const skyDome = createSkyDome();
   addNodeChild(root, skyDome);
-  const stackLayer = createNode3D(Node3DKind, { name: 'horse-stack' });
+  const stackLayer = createNode3D(Node3DKind);
+  stackLayer.name = 'horse-stack';
   addNodeChild(root, stackLayer);
 
-  const previewLayer = createNode3D(Node3DKind, { name: 'landing-preview-layer' });
+  const previewLayer = createNode3D(Node3DKind);
+  previewLayer.name = 'landing-preview-layer';
 
   const camera: Camera3D = createCamera3D({
     far: 90,

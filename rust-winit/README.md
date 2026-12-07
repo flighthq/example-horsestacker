@@ -56,8 +56,8 @@ small amount of host-language adaptation needed by Flight's Rust API.
 
 ## Run
 
-Use the current stable Rust toolchain. The Flight dependency is pinned to revision
-`9e8325c93cc9bd0aeef2924ad047a8eb93020e32` while its parity work is in progress.
+Use the current stable Rust toolchain. Flight comes from crates.io, pinned to
+`flight-sdk` 0.6.0.
 
 ```bash
 cargo run --manifest-path rust-winit/Cargo.toml

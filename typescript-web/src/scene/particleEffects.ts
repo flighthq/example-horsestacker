@@ -111,17 +111,13 @@ const CELEBRATION_COLORS = [
 const DUST_COLOR = 0xe8d6a9cc;
 
 export function createParticleEffects(sceneRoot: Node3D): ParticleEffects {
-  const dustEmitter: ParticleEmitter3D = createParticleEmitter3D({
-    blendMode: 'normal',
-    data: { worldSpace: true },
-    name: 'horse-impact-dust',
-  });
+  const dustEmitter: ParticleEmitter3D = createParticleEmitter3D();
+  dustEmitter.data.worldSpace = true;
+  dustEmitter.name = 'horse-impact-dust';
   addNodeChild(sceneRoot, dustEmitter);
-  const celebrationEmitter: ParticleEmitter3D = createParticleEmitter3D({
-    blendMode: 'normal',
-    data: { worldSpace: true },
-    name: 'horse-confetti',
-  });
+  const celebrationEmitter: ParticleEmitter3D = createParticleEmitter3D();
+  celebrationEmitter.data.worldSpace = true;
+  celebrationEmitter.name = 'horse-confetti';
   addNodeChild(sceneRoot, celebrationEmitter);
 
   let dustState: ParticleEmitterState = createParticleEmitterState();

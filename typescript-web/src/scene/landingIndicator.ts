@@ -147,7 +147,8 @@ export function createLandingIndicator(
   }
 
   function createRadiance(): Node3D {
-    const root = createNode3D(Node3DKind, { name: 'landing-radiance' });
+    const root = createNode3D(Node3DKind);
+    root.name = 'landing-radiance';
     const halo = createMesh(createRingMeshGeometry(0.105, 0.132, 28), [haloMaterial]);
     halo.alpha = 0.24;
     halo.position.x = 0.012;
@@ -197,7 +198,8 @@ export function createLandingIndicator(
     },
 
     beginRound() {
-      ghost = createNode3D(Node3DKind, { name: 'landing-preview' });
+      ghost = createNode3D(Node3DKind);
+      ghost.name = 'landing-preview';
       // A solid silhouette keeps the small chicken readable and prevents the horse's
       // back-facing surfaces from showing through the preview. The halo, beam, emissive
       // material, and point light retain the golden placement cue.

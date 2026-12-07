@@ -10,6 +10,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex, RwLock, Weak};
 
 use ab_glyph::{Font, FontArc, PxScale, ScaleFont, point};
+use flight_sdk::image::contract::register_host_image_dimension_resolver;
 use flight_sdk::{
     Canvas2DContext, CanvasRenderingContext2D, CanvasSurface, CanvasTextMetrics,
     GlImageSourceToken, HostCanvasCapability, HostImageCapability, HostImageDimensions,
@@ -398,16 +399,17 @@ pub fn create_native_2d_host() -> Native2DHost {
     let canvases = Arc::new(Mutex::new(HashMap::<u64, Arc<NativeCanvas2D>>::new()));
 
     let mut resolver = create_image_resolver_state();
-    resolver.register_dimension_resolver(Arc::new(
-        |source, dimensions: &mut HostImageDimensions| {
+    register_host_image_dimension_resolver(
+        &mut resolver,
+        Arc::new(|source, dimensions: &mut HostImageDimensions| {
             let Some(token) = source.handle.as_ref().downcast_ref::<GlImageSourceToken>() else {
                 return false;
             };
             dimensions.width = token.width;
             dimensions.height = token.height;
             true
-        },
-    ));
+        }),
+    );
     let image_resolver = Arc::new(RwLock::new(resolver));
 
     let create_canvases = Arc::clone(&canvases);

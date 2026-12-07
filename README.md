@@ -51,7 +51,7 @@ showcase rather than merely producing the same visuals.
 cargo run --manifest-path rust-winit/Cargo.toml
 ```
 
-Flight is pinned to an exact source revision while its Rust/TypeScript parity work is in progress.
+Both versions use the published Flight 0.6.0 packages.
 See [`rust-winit/README.md`](rust-winit/README.md) for the current port status and checks.
 
 ## Model credits

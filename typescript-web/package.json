@@ -13,9 +13,9 @@
     "measure:settling": "node scripts/run-settling-measurement.mjs"
   },
   "dependencies": {
-    "@flighthq/entity": "0.5.1-next.3269.831c174",
-    "@flighthq/host-web": "0.5.1-next.3269.831c174",
-    "@flighthq/sdk": "0.5.1-next.3269.831c174"
+    "@flighthq/entity": "0.6.0",
+    "@flighthq/host-web": "0.6.0",
+    "@flighthq/sdk": "0.6.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

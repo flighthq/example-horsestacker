@@ -26,9 +26,9 @@ path = "src/main.rs"
 required-features = ["native"]
 
 [dependencies]
-# Keep the showcase on one auditable Flight snapshot while the Rust/TS parity work lands.
+# The published SDK, pinned exactly so the showcase matches a release.
 ab_glyph = { version = "=0.2.32", optional = true }
-flight-sdk = { git = "https://github.com/flighthq/flight.git", rev = "9e8325c93cc9bd0aeef2924ad047a8eb93020e32", default-features = false, optional = true }
+flight-sdk = { version = "=0.6.0", default-features = false, optional = true }
 glow = { version = "=0.18.0", optional = true }
 glutin = { version = "=0.32.3", optional = true }
 glutin-winit = { version = "=0.5.0", optional = true }

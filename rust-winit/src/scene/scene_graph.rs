@@ -2,14 +2,15 @@
 
 use std::sync::{Arc, RwLock};
 
+use flight_sdk::materials::unlit_materials::create_vertex_color_material;
 use flight_sdk::{
     AmbientLight, Camera3D, DirectionalLight, DirectionalLightOptions, Material3D, Mesh,
     Node3DFields, NodeRef, OrthographicProjection, PointLight, Projection, Ref, Scene3DLightsLike,
-    VertexAttribute, VertexAttributeLayout, VertexColorMaterial, VertexFormat, VertexSemantic,
-    add_node_child, configure_directional_shadow_camera_3d_tight_fit, convert_mesh_geometry_layout,
-    create_aabb, create_ambient_light, create_camera_3d, create_directional_light, create_mesh,
-    create_node3d, create_orthographic_projection, create_perspective_projection,
-    create_point_light, create_scene_3d_lights, create_sphere_mesh_geometry, create_vector3,
+    VertexAttribute, VertexAttributeLayout, VertexFormat, VertexSemantic, add_node_child,
+    configure_directional_shadow_camera_3d_tight_fit, convert_mesh_geometry_layout, create_aabb,
+    create_ambient_light, create_camera_3d, create_directional_light, create_mesh, create_node3d,
+    create_orthographic_projection, create_perspective_projection, create_point_light,
+    create_scene_3d_lights, create_sphere_mesh_geometry, create_vector3,
     get_mesh_geometry_vertex_count, get_mesh_geometry_vertex_position, normalize_vector3,
     publish_node3d, set_mesh_geometry_vertex_color0, srgb_channel_to_linear,
 };
@@ -166,7 +167,7 @@ fn create_sky_dome() -> Ref<Mesh> {
         set_mesh_geometry_vertex_color0(&mut geometry, index, red, green, blue, 1.0);
     }
 
-    let mut material = VertexColorMaterial::new();
+    let mut material = create_vertex_color_material();
     material.double_sided = true;
     material.tint = 0xffffffff;
     let material: Ref<dyn Material3D> = Arc::new(RwLock::new(material));
