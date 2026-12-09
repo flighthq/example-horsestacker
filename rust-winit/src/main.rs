@@ -21,7 +21,7 @@ use glutin::prelude::*;
 use glutin::surface::{GlSurface, Surface, SwapInterval, WindowSurface};
 use glutin_winit::{DisplayBuilder, GlWindow};
 use horse_stacker_rust_winit::assets::asset_path;
-use horse_stacker_rust_winit::audio::{AudioManager, create_audio_manager};
+use horse_stacker_rust_winit::audio::{AudioManager, create_native_audio_manager};
 use horse_stacker_rust_winit::game::{Game, GameDeps, GameMode, GamePhase, create_game};
 use horse_stacker_rust_winit::native_gl::create_native_gl_context;
 use horse_stacker_rust_winit::native_storage::NativePreferences;
@@ -126,7 +126,7 @@ impl HorseStackerApp {
             .join(".horse-stacker.preferences");
         let storage = NativePreferences::load(storage_path);
         let game = create_game(&storage);
-        let audio = create_audio_manager(asset_path("sounds"));
+        let audio = create_native_audio_manager(asset_path("sounds"));
         let mut scene_graph = create_scene_graph();
         let particles = create_particle_effects(&scene_graph.root);
         let mut camera_rig = create_camera_rig();

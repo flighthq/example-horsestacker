@@ -31,9 +31,11 @@ pub trait AudioBackend: Send {
     fn set_gain(&mut self, channel: AudioChannel, gain: f32);
     fn set_muted(&mut self, channel: AudioChannel, muted: bool);
     fn fade_gain(&mut self, channel: AudioChannel, gain: f32, duration_ms: f64);
+    /// Called once per frame to service the platform device.
+    fn pump(&mut self) {}
 }
 
-/// Default command sink used until a platform audio device is installed by the native host.
+/// Silent command sink for tests and for hosts without an audio device.
 #[derive(Default)]
 pub struct NativeAudioBackend {
     next_channel: AudioChannel,
@@ -123,10 +125,32 @@ pub struct AudioManager {
     random_state: u64,
 }
 
+/// A manager that tracks every cue but plays nothing, for tests and headless tools.
 pub fn create_audio_manager(sound_root: impl AsRef<Path>) -> AudioManager {
     AudioManager::with_backend(
         sound_root,
         Box::<NativeAudioBackend>::default(),
+        Arc::new(RwLock::new(NativePreferences::memory())),
+    )
+}
+
+/// A manager that plays through the platform's default output device via Flight's cpal host,
+/// falling back to the silent backend when the host offers no audio device.
+#[cfg(feature = "native")]
+pub fn create_native_audio_manager(sound_root: impl AsRef<Path>) -> AudioManager {
+    let sound_root = sound_root.as_ref();
+    let sounds = SOUND_FILES
+        .iter()
+        .map(|(_, file)| sound_root.join(file))
+        .collect();
+    let backend: Box<dyn AudioBackend> =
+        match super::flight_audio_backend::FlightAudioBackend::new(sounds) {
+            Some(backend) => Box::new(backend),
+            None => Box::<NativeAudioBackend>::default(),
+        };
+    AudioManager::with_backend(
+        sound_root,
+        backend,
         Arc::new(RwLock::new(NativePreferences::memory())),
     )
 }
@@ -255,6 +279,7 @@ impl AudioManager {
 
     pub fn update(&mut self, now: f64, playing: bool) {
         self.last_now = now;
+        self.backend.pump();
         if self.whinny_stops_at.is_some_and(|at| now >= at) {
             self.whinny_stops_at = None;
             self.whinny_channel = self.stop(self.whinny_channel);
