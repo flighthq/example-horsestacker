@@ -17,12 +17,12 @@ pub struct UiRenderer {
     proxies: RenderProxies2D<GlRenderState>,
     target: Option<GlTextureRenderTarget>,
     device_transform: Matrix,
-    pixel_ratio: f32,
+    pixel_ratio: f64,
     trace_first_render: bool,
     _native_host: Native2DHost,
 }
 
-pub fn create_ui_renderer(screen_state: &GlRenderState, pixel_ratio: f32) -> UiRenderer {
+pub fn create_ui_renderer(screen_state: &GlRenderState, pixel_ratio: f64) -> UiRenderer {
     let native_host = create_native_2d_host();
     let mut options = gl_scene2d_render_preset();
     options.canvas_host = Some(native_host.canvas.clone());
@@ -42,7 +42,7 @@ pub fn create_ui_renderer(screen_state: &GlRenderState, pixel_ratio: f32) -> UiR
 }
 
 impl UiRenderer {
-    pub fn resize(&mut self, width: f32, height: f32, next_pixel_ratio: f32) -> Result<(), String> {
+    pub fn resize(&mut self, width: f64, height: f64, next_pixel_ratio: f64) -> Result<(), String> {
         self.pixel_ratio = next_pixel_ratio;
         self.state.render.pixel_ratio = next_pixel_ratio;
         self.device_transform =

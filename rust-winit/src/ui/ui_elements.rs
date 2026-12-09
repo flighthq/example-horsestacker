@@ -16,7 +16,7 @@ pub const INK: u32 = 0xfbf7ecff;
 pub const SERIF: &str = "Georgia, Times New Roman, serif";
 pub const SANS: &str = "system-ui, Segoe UI, Helvetica, Arial, sans-serif";
 
-pub fn label(text: &str, size: f32, color: u32, font: &str, bold: bool) -> Ref<TextLabel> {
+pub fn label(text: &str, size: f64, color: u32, font: &str, bold: bool) -> Ref<TextLabel> {
     let node = create_text_label(None);
     set_text_label_string(&node, text);
     set_text_label_format(
@@ -26,7 +26,7 @@ pub fn label(text: &str, size: f32, color: u32, font: &str, bold: bool) -> Ref<T
             bold: Some(bold),
             color: Some(color),
             font: Some(font.to_owned()),
-            size: Some(size),
+            size: Some(size as f32),
             ..TextFormat::default()
         })),
     );
@@ -35,7 +35,7 @@ pub fn label(text: &str, size: f32, color: u32, font: &str, bold: bool) -> Ref<T
     node
 }
 
-pub fn place<T: Node2D + 'static>(node: &Ref<T>, x: f32, y: f32) {
+pub fn place<T: Node2D + 'static>(node: &Ref<T>, x: f64, y: f64) {
     {
         let mut node = node.write().unwrap();
         node.node2d_fields_mut().x = x;
@@ -81,22 +81,22 @@ pub fn fill(
     invalidate_node_render(&node);
 }
 
-fn measure_text_width(text: &str, size: f32, bold: bool) -> f32 {
+fn measure_text_width(text: &str, size: f64, bold: bool) -> f64 {
     let width_factor = if bold { 0.61 } else { 0.56 };
-    text.chars().count() as f32 * size * width_factor
+    text.chars().count() as f64 * size * width_factor
 }
 
 pub fn fit_label_to_width(
     node: &Ref<TextLabel>,
-    max_size: f32,
-    min_size: f32,
-    max_width: f32,
-) -> f32 {
+    max_size: f64,
+    min_size: f64,
+    max_width: f64,
+) -> f64 {
     let (current_size, text, mut format) = {
         let node = node.read().unwrap();
         let format = node.data.text_format.read().unwrap();
         (
-            format.size.unwrap_or(max_size),
+            format.size.map_or(max_size, f64::from),
             node.data.text.clone(),
             format.clone(),
         )
@@ -111,7 +111,7 @@ pub fn fit_label_to_width(
         min_size.max((max_size * max_width / width_at_max).floor())
     };
     if fitted != current_size {
-        format.size = Some(fitted);
+        format.size = Some(fitted as f32);
         set_text_label_format(node, Arc::new(RwLock::new(format)));
         set_text_label_height(node, fitted * 1.6);
     }

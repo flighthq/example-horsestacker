@@ -29,7 +29,7 @@ pub struct SceneGraph {
     pub lights: Scene3DLightsLike,
 }
 
-const SKY_RADIUS: f32 = 40.0;
+const SKY_RADIUS: f64 = 40.0;
 const SKY_STOPS: [(f32, u32); 4] = [
     (0.0, 0x2b8ce0),
     (0.42, 0x49a6ea),
@@ -54,7 +54,7 @@ pub fn create_scene_graph() -> SceneGraph {
     {
         let mut perspective = perspective.write().unwrap();
         perspective.aspect = 1.0;
-        perspective.fov_y = std::f32::consts::PI / 5.4;
+        perspective.fov_y = std::f64::consts::PI / 5.4;
     }
     camera.projection = Projection::Perspective(perspective);
 
@@ -76,7 +76,7 @@ pub fn create_scene_graph() -> SceneGraph {
     let mut indicator_light = create_point_light();
     indicator_light.color = 0xffd56aff;
     indicator_light.intensity = 0.0;
-    indicator_light.position = create_vector3(STACK_X as f32 + 0.16, 0.2, STACK_Z as f32);
+    indicator_light.position = create_vector3(STACK_X + 0.16, 0.2, STACK_Z);
     indicator_light.range = 0.68;
     let indicator_light = Arc::new(RwLock::new(indicator_light));
 
@@ -163,7 +163,7 @@ fn create_sky_dome() -> Ref<Mesh> {
     for index in 0..get_mesh_geometry_vertex_count(&geometry) {
         get_mesh_geometry_vertex_position(&mut position, &geometry, index);
         let height = position.y / SKY_RADIUS;
-        let [red, green, blue] = sample_sky_gradient((1.0 - height * 1.35).clamp(0.0, 1.0));
+        let [red, green, blue] = sample_sky_gradient((1.0 - height * 1.35).clamp(0.0, 1.0) as f32);
         set_mesh_geometry_vertex_color0(&mut geometry, index, red, green, blue, 1.0);
     }
 

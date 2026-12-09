@@ -87,9 +87,9 @@ pub fn mount_farm(model: &Scene3D, scene_root: &NodeRef) {
     let wrapper = publish_node3d(create_node3d::<Node3DFields>(None));
     {
         let mut wrapper = wrapper.write().unwrap();
-        wrapper.scale.x = FARM_PROP_SCENE_SCALE;
-        wrapper.scale.y = FARM_PROP_SCENE_SCALE;
-        wrapper.scale.z = FARM_PROP_SCENE_SCALE;
+        wrapper.scale.x = f64::from(FARM_PROP_SCENE_SCALE);
+        wrapper.scale.y = f64::from(FARM_PROP_SCENE_SCALE);
+        wrapper.scale.z = f64::from(FARM_PROP_SCENE_SCALE);
         wrapper.position.x = 0.5;
         wrapper.position.y = -0.043;
         wrapper.position.z = -2.2;
@@ -113,7 +113,7 @@ pub fn extract_farm_prop_templates(farm: &Scene3D) -> Result<FarmPropTemplates, 
             )));
             let scale_root = create_group(None);
             {
-                let scale = FARM_PROP_SCENE_SCALE * spec.scale_multiplier.unwrap_or(1.0);
+                let scale = f64::from(FARM_PROP_SCENE_SCALE * spec.scale_multiplier.unwrap_or(1.0));
                 let node3d = as_node3d_ref(&scale_root).expect("farm prop scale root is Node3D");
                 let mut scale_root = node3d.write().unwrap();
                 let transform = scale_root.node3d_fields_mut();
@@ -137,9 +137,9 @@ pub fn extract_farm_prop_templates(farm: &Scene3D) -> Result<FarmPropTemplates, 
                     as_node3d_ref(&centered_source).expect("farm prop center root is Node3D");
                 let mut centered_source = node3d.write().unwrap();
                 let transform = centered_source.node3d_fields_mut();
-                transform.position.x = -spec.center_x;
-                transform.position.y = -spec.center_y;
-                transform.position.z = -spec.center_z;
+                transform.position.x = -f64::from(spec.center_x);
+                transform.position.y = -f64::from(spec.center_y);
+                transform.position.z = -f64::from(spec.center_z);
             }
             invalidate_node_local_transform(&centered_source);
             for part in spec.parts {
@@ -159,7 +159,7 @@ pub fn extract_farm_prop_templates(farm: &Scene3D) -> Result<FarmPropTemplates, 
                     &mut orientation_root.node3d_fields_mut().rotation,
                     0.0,
                     0.0,
-                    spec.rotation_z.unwrap_or(0.0),
+                    f64::from(spec.rotation_z.unwrap_or(0.0)),
                     EulerOrder::XYZ,
                 );
             }

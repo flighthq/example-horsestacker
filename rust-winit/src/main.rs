@@ -75,8 +75,8 @@ enum GlDisplayCreationState {
 }
 
 struct InputBounds {
-    width: f32,
-    height: f32,
+    width: f64,
+    height: f64,
 }
 
 struct HorseStackerApp {
@@ -99,8 +99,8 @@ struct HorseStackerApp {
     storage: NativePreferences,
 
     credits_open: bool,
-    pointer_x: f32,
-    pointer_y: f32,
+    pointer_x: f64,
+    pointer_y: f64,
     pointer_down: bool,
     backdrop_focus: f64,
     clock: Instant,
@@ -109,7 +109,7 @@ struct HorseStackerApp {
     render_requested: bool,
     input_bounds: InputBounds,
     aim_point: PlayPlanePoint,
-    pixel_ratio: f32,
+    pixel_ratio: f64,
     status_copy: String,
     edge_probe_requested: bool,
     forced_screen: Option<UiScreen>,
@@ -148,7 +148,7 @@ impl HorseStackerApp {
         camera_rig.update(
             &mut scene_graph.camera,
             1.0,
-            game.displayed_height() as f32,
+            game.displayed_height(),
             game.objects_dropped(),
         );
         indicator.hide();
@@ -242,7 +242,7 @@ impl HorseStackerApp {
     }
 
     /// Native counterpart of `aimFromClient`: unproject the cursor into the physics plane.
-    fn aim_from_client(&mut self, client_x: f32, client_y: f32, now: f64) {
+    fn aim_from_client(&mut self, client_x: f64, client_y: f64, now: f64) {
         let aspect = match &self.scene_graph.camera.projection {
             Projection::Perspective(projection) => projection.read().unwrap().aspect,
             _ => 1.0,
@@ -259,14 +259,12 @@ impl HorseStackerApp {
             return;
         }
         let point = self.aim_point;
-        self.with_game_deps(|game, deps| {
-            game.aim_at(deps, f64::from(point.x), f64::from(point.y), now)
-        });
+        self.with_game_deps(|game, deps| game.aim_at(deps, point.x, point.y, now));
     }
 
     fn track_pointer(&mut self, position: PhysicalPosition<f64>) {
-        self.pointer_x = position.x as f32 / self.pixel_ratio;
-        self.pointer_y = position.y as f32 / self.pixel_ratio;
+        self.pointer_x = position.x / self.pixel_ratio;
+        self.pointer_y = position.y / self.pixel_ratio;
     }
 
     fn handle_ui_press(&mut self, event_at: f64) -> bool {
@@ -321,10 +319,10 @@ impl HorseStackerApp {
         self.pixel_ratio = self
             .surface
             .as_ref()
-            .map(|surface| surface.window.scale_factor().min(2.0) as f32)
+            .map(|surface| surface.window.scale_factor().min(2.0))
             .unwrap_or(1.0);
-        self.input_bounds.width = width as f32 / self.pixel_ratio;
-        self.input_bounds.height = height as f32 / self.pixel_ratio;
+        self.input_bounds.width = width as f64 / self.pixel_ratio;
+        self.input_bounds.height = height as f64 / self.pixel_ratio;
         if let Some(renderer) = self.renderer.as_mut() {
             let scene_resized = renderer.resize(width, height)?;
             if let Some(ui) = self.game_ui.as_mut() {
@@ -375,7 +373,7 @@ impl HorseStackerApp {
         if self
             .windmill
             .as_mut()
-            .is_some_and(|windmill| windmill.update(delta_time as f32))
+            .is_some_and(|windmill| windmill.update(delta_time))
         {
             self.render_requested = true;
         }
@@ -403,8 +401,8 @@ impl HorseStackerApp {
         }
         if self.camera_rig.update(
             &mut self.scene_graph.camera,
-            delta_time as f32,
-            self.game.displayed_height() as f32,
+            delta_time,
+            self.game.displayed_height(),
             self.game.objects_dropped(),
         ) {
             self.render_requested = true;
@@ -446,7 +444,7 @@ impl HorseStackerApp {
                 size.width.max(1),
                 size.height.max(1),
             );
-            renderer.draw_scene(&self.scene_graph, self.backdrop_focus as f32);
+            renderer.draw_scene(&self.scene_graph, self.backdrop_focus);
             let scene_error = if trace_frame {
                 // SAFETY: the renderer's context is current on this event-loop thread.
                 unsafe { renderer.render_state.gl.get_error() }
@@ -952,7 +950,7 @@ fn install_flight_panic_hook() {
 
 fn set_camera_aspect(scene_graph: &mut SceneGraph, width: u32, height: u32) {
     if let Projection::Perspective(projection) = &scene_graph.camera.projection {
-        projection.write().unwrap().aspect = width as f32 / height as f32;
+        projection.write().unwrap().aspect = width as f64 / height as f64;
     }
 }
 

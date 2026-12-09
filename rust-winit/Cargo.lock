@@ -41,6 +41,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "alsa"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "812947049edcd670a82cd5c73c3661d2e58468577ba8489de58e1a73c04cbd5d"
+dependencies = [
+ "alsa-sys",
+ "bitflags 2.13.2",
+ "cfg-if",
+ "libc",
+]
+
+[[package]]
+name = "alsa-sys"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad7569085a265dd3f607ebecce7458eaab2132a84393534c95b18dcbc3f31e04"
+dependencies = [
+ "libc",
+ "pkg-config",
+]
+
+[[package]]
 name = "android-activity"
 version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -90,6 +112,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
+name = "autocfg"
+version = "1.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+
+[[package]]
 name = "bitflags"
 version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -108,6 +136,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2c132eebf10f5cad5289222520a4a058514204aed6d791f1cf4fe8088b82d15f"
 dependencies = [
  "objc2 0.5.3",
+]
+
+[[package]]
+name = "block2"
+version = "0.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5"
+dependencies = [
+ "objc2 0.6.5",
 ]
 
 [[package]]
@@ -247,6 +284,50 @@ dependencies = [
 ]
 
 [[package]]
+name = "coreaudio-rs"
+version = "0.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7d5d7dca3ebcf65a035582c9ad4385371a9d9ee6537474d2a278f4e1e475bb58"
+dependencies = [
+ "bitflags 2.13.2",
+ "libc",
+ "objc2-audio-toolbox",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+]
+
+[[package]]
+name = "cpal"
+version = "0.18.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6f02e8d0327b42d3e2e4ab2119af397344eb9fc54a34bf0ddeaa1277af8681f1"
+dependencies = [
+ "alsa",
+ "block2 0.6.2",
+ "coreaudio-rs",
+ "dasp_sample",
+ "jni",
+ "js-sys",
+ "libc",
+ "mach2",
+ "ndk",
+ "ndk-context",
+ "num-derive",
+ "num-traits",
+ "objc2 0.6.5",
+ "objc2-audio-toolbox",
+ "objc2-avf-audio",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "web-sys",
+ "windows",
+ "windows-core",
+]
+
+[[package]]
 name = "crossbeam-utils"
 version = "0.8.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -257,6 +338,12 @@ name = "cursor-icon"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
+
+[[package]]
+name = "dasp_sample"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c87e182de0887fd5361989c677c4e8f5000cd9491d6d563161a8f3a5519fc7f"
 
 [[package]]
 name = "dispatch"
@@ -331,8 +418,7 @@ checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
 [[package]]
 name = "flight-abc"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9322ea116e99669644a20d52044f495faa3181d3bddacd569b27eddd8d914efa"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -340,8 +426,7 @@ dependencies = [
 [[package]]
 name = "flight-accessibility"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c4b5bdd6c118be35dd96e2ae2bc80ae68fee06b5f5a82a36283082bb6d4c1d7"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -351,18 +436,24 @@ dependencies = [
 [[package]]
 name = "flight-adjustments"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc0c6b0ee995f2a69dc72cef81f9177e7a6750f5fffea221a919d1020e64f805"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-materials",
 ]
 
 [[package]]
+name = "flight-amf"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "flight-entity",
+]
+
+[[package]]
 name = "flight-animation"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c006ac083183aa7eac84f1fa1f71dc9ee916341097d8b56fbd741b7e9dba3ee"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-signals",
@@ -371,8 +462,7 @@ dependencies = [
 [[package]]
 name = "flight-app"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5012eb9fb252f20154ec9760f36c73104fee596b7fff4d9addd24e7acbafb255"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -387,8 +477,7 @@ dependencies = [
 [[package]]
 name = "flight-assets"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d22e5ab03c0ce5be051ac03aa781e8430c7ab213ed939887abdc24b64faab125"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-loader",
@@ -401,8 +490,7 @@ dependencies = [
 [[package]]
 name = "flight-audio"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28fa4934ee8044def8205708e55f5fda0da8cba33660e2bb5a49fa555c6d9dcb"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -416,16 +504,15 @@ dependencies = [
 [[package]]
 name = "flight-binpack"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "160e263982b85fc2cc41740e57127e083621876639d92cc35778c74401cb3d9c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 
 [[package]]
 name = "flight-bitmap"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0911bbc98b61f40ba78e668d99012d456265e8cf5e5ee37d0c52aaa40b469f83"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
+ "flight-geometry",
  "flight-host",
  "flight-materials",
  "flight-texture",
@@ -434,8 +521,7 @@ dependencies = [
 [[package]]
 name = "flight-bitmapfont"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ffad94f661a1605367cd7508e4b5696e5603276a463f48da50c86239d262260"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-entity",
@@ -449,8 +535,7 @@ dependencies = [
 [[package]]
 name = "flight-bitmapfont-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b0778c36c3294ef78a25f69675a3f59e684cc4dcfc9762c076fad74bb3157b1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmapfont",
  "flight-encoding",
@@ -470,8 +555,7 @@ dependencies = [
 [[package]]
 name = "flight-bitmaptext"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3461284ee3a6d8c9ced386e43c7b8195b982b0f52be301424c2abfab6ad08a00"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -486,8 +570,7 @@ dependencies = [
 [[package]]
 name = "flight-buffer"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4215129abc49aeea6f23c35dacb6e1e51e768f2b79fa96b8cce173c8311c6c72"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -495,8 +578,7 @@ dependencies = [
 [[package]]
 name = "flight-camera"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26e62a5983558b2a66bd4d1aa084b570deb11591086bef64b23afed2dd945604"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -506,8 +588,7 @@ dependencies = [
 [[package]]
 name = "flight-camera-controls"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d8d1dbb212035643c9d0651630bf5fcf8035dc799d54a6d187a9773ee398435"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-camera",
  "flight-entity",
@@ -518,8 +599,7 @@ dependencies = [
 [[package]]
 name = "flight-capture"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c0dd24928b06aa2b63c74ee84928c947a835d001646efc9c571a4d9b4fa4f1d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-entity",
@@ -530,8 +610,7 @@ dependencies = [
 [[package]]
 name = "flight-clip"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3550053241fe576dd02314f3a204bfd2b4f111c10a17ccd2ab3b5bd7c33cb75f"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -543,8 +622,7 @@ dependencies = [
 [[package]]
 name = "flight-clipboard"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c73c135abb599e5e371755af5697a09e33e0837caa6893c94f9f9d29221d1a1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -554,8 +632,7 @@ dependencies = [
 [[package]]
 name = "flight-clock"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65076aee29fa953ccdfab89a71fec1105ce539242021824dd3e1621359ab446d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-signals",
@@ -564,19 +641,16 @@ dependencies = [
 [[package]]
 name = "flight-collision"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a85455ef03928aa8df9c05f110008eb9602b42c8ba82d0f605138cdeba7ef820"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
- "flight-geometry",
  "flight-log",
 ]
 
 [[package]]
 name = "flight-color"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20f7ad7f8d8d301bb3b961e07a8a923ff7ce234105c8c238d593ae939f86ffed"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -584,8 +658,7 @@ dependencies = [
 [[package]]
 name = "flight-command"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e228e6558388adc95910ae3c551191ff9bdfdd2cb27ee9ab9cf051fdd100d52"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-node",
@@ -596,8 +669,7 @@ dependencies = [
 [[package]]
 name = "flight-compression"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e5716703d34287087d534b4aaa43e59d48626335bfc50fa19af57d6551db9b0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -606,8 +678,7 @@ dependencies = [
 [[package]]
 name = "flight-connectivity"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3850befca9abac361ed591770076d01aef3ce757bd52175c5d75fd7d59528e67"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -618,8 +689,7 @@ dependencies = [
 [[package]]
 name = "flight-debug"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7fae9313a9afdf4f01c271bffc7d22d3d2baf67f23fe046a2675935fb8d84c1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -629,8 +699,7 @@ dependencies = [
 [[package]]
 name = "flight-device"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "619155b2a1ffddad1de5807be973c5e030df4618234dbbf84a62bf644bc731e1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -640,8 +709,7 @@ dependencies = [
 [[package]]
 name = "flight-dialog"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f408388355f300b0a80a9c0fe9dcbee2665168429428583200956dc5ab58792"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-app",
  "flight-entity",
@@ -652,8 +720,7 @@ dependencies = [
 [[package]]
 name = "flight-easing"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "07cdc744853d3e3b358fc7678ef31d108c161ff18fed6997a08b931af2d02e32"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -662,8 +729,7 @@ dependencies = [
 [[package]]
 name = "flight-effects"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ddbceaca13ddd2386c06802d2fc700e30eadab6a31d99312cea7cf5a20d07f9f"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-color",
@@ -679,8 +745,7 @@ dependencies = [
 [[package]]
 name = "flight-effects-gl"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afeb0ebb2e147505236eb68ab8605ff1ff32787fb71808c839aac49029a74ab8"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-adjustments",
  "flight-bitmap",
@@ -699,8 +764,7 @@ dependencies = [
 [[package]]
 name = "flight-encoding"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d931d98ada6058603fa2d76f135c751830ec6334c1bdfc5a7a9ab158eec9e5e"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -708,14 +772,12 @@ dependencies = [
 [[package]]
 name = "flight-entity"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f79cc8443ca2f59f48d09807d2da58caf2686aa39997d7defdd2b7c9e7eff888"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 
 [[package]]
 name = "flight-filesystem"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c147dee105247a9a548300827b266646e8ea6e25590ca4ce3d0904654580cf51"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-dialog",
  "flight-entity",
@@ -727,8 +789,7 @@ dependencies = [
 [[package]]
 name = "flight-flow"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "529f8ee1a5f50aaa763a28f59be975ca8bb486979faa4ee932fb1c1f4bea32b9"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -737,8 +798,7 @@ dependencies = [
 [[package]]
 name = "flight-font"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1234f13b62734e3424630b56bc62947ab96877f47c22a855b3e9e0857ad03942"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -750,8 +810,7 @@ dependencies = [
 [[package]]
 name = "flight-font-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "31446359d77489636f9dc2cbd61b87c359fc0b6eefaeef33e42d413131122e08"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-compression",
@@ -764,8 +823,7 @@ dependencies = [
 [[package]]
 name = "flight-geolocation"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ca12c94d518f9cb5f676ea38420a1c6687b8a044014fd0ec4d3efec06e4e21e7"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -774,8 +832,7 @@ dependencies = [
 [[package]]
 name = "flight-geometry"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f768e8320a586849847c02b5d9b722e539905645674950b5d4edaff96326108"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -784,8 +841,7 @@ dependencies = [
 [[package]]
 name = "flight-gizmo"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bfdf542b06ee8883beba1169251a299316ef2174d9de258e4b2d705f734c3399"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-camera",
  "flight-entity",
@@ -802,8 +858,7 @@ dependencies = [
 [[package]]
 name = "flight-glyphatlas"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39bb6c3e975a547100ccab4942d2dce98d2fe51bcd6a4b8997edf0c72b41021a"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-entity",
@@ -816,8 +871,7 @@ dependencies = [
 [[package]]
 name = "flight-gui"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4f70ebcda21577c3e0c037a7fc36538ecefc36898c4d478ad3025f4832ccafde"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -836,8 +890,7 @@ dependencies = [
 [[package]]
 name = "flight-haptics"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d299c570b1687c1d68cf584d913dd9213c0f709cb27559b47b1aa193a9bd933"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-host",
 ]
@@ -845,14 +898,45 @@ dependencies = [
 [[package]]
 name = "flight-host"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2ad96dc6b2744d0527c8f8a0a0a9f633c88d41cd7b17dddd5c6118eb64b9357"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+
+[[package]]
+name = "flight-host-audio-codecs"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "flight-audio",
+ "flight-entity",
+ "flight-host",
+ "flight-stream",
+ "nanomp3",
+]
+
+[[package]]
+name = "flight-host-audio-mixer"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "flight-entity",
+ "flight-host",
+ "flight-media",
+]
+
+[[package]]
+name = "flight-host-cpal"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "cpal",
+ "flight-host",
+ "flight-host-audio-mixer",
+ "flight-media",
+]
 
 [[package]]
 name = "flight-image"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "19961ca16054c1aaf61b6e7d45deac36b5ce74018171d7cb8ec1a3d3d0f6eb79"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-buffer",
@@ -872,8 +956,7 @@ dependencies = [
 [[package]]
 name = "flight-image-codec"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df43d8eab0defaa16fba3e953f95e500d5fb756593a06f781f92b5165c2baca2"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -882,14 +965,12 @@ dependencies = [
 [[package]]
 name = "flight-importdiagnostics"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbcc487fe86b026cbd6a00029b2e456c72a246da279ba8579eb6858371ae006a"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 
 [[package]]
 name = "flight-input"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d49e3f4b07b11be9011cf0d4e57442ff3e9e7f16056350ba3de1a131fc24f7cf"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -900,8 +981,7 @@ dependencies = [
 [[package]]
 name = "flight-interaction"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cbbe708e5f626663a8b443ea2c39e67c82792d338d84b369c8c8100b21000bdb"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-clip",
@@ -924,13 +1004,13 @@ dependencies = [
  "flight-texture",
  "flight-textureatlas",
  "flight-tilemap",
+ "flight-trianglebatch",
 ]
 
 [[package]]
 name = "flight-intl"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f475d4a7ee8a3c37bf17af44990c931b539252789a88cf89095356774596a62"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -939,8 +1019,7 @@ dependencies = [
 [[package]]
 name = "flight-ipc"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "787d77b01c47a995dadbdc22f3c8995eede800518b07a6b851231f6b61594c2b"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -949,8 +1028,7 @@ dependencies = [
 [[package]]
 name = "flight-keyboard"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d4efeec8012d8af7b24584ffc9d2a90f18c3483f8e7f33c51bbb2c1f8d876b5"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -960,8 +1038,7 @@ dependencies = [
 [[package]]
 name = "flight-layout"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f76b0e9b8bef63ca4a61b6c50cbe01593e97a3cf6a7bc2638ad412e50dda8345"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -969,8 +1046,7 @@ dependencies = [
 [[package]]
 name = "flight-lifecycle"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e185bedf8aabc928d7f73b2033b3fbd64e793a897a2efb337bf87da659e81ad5"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -980,8 +1056,7 @@ dependencies = [
 [[package]]
 name = "flight-lighting"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30a1ab03eed4f6571f545ca36efd3b7efc8fa691548b38bacb7b4f6531089fe9"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-color",
  "flight-entity",
@@ -992,8 +1067,7 @@ dependencies = [
 [[package]]
 name = "flight-loader"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf92fbc3e7f64cf538f2705b3a4e3b7189c33a042b9b88d20e514a5d8df521c5"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -1007,19 +1081,19 @@ dependencies = [
 [[package]]
 name = "flight-log"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38d0646325d8b8c1835b4c45dcd53f53ce1b7bc9dfb0ac07085c6170262c770d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
  "flight-signals",
+ "flight-stream",
+ "futures",
 ]
 
 [[package]]
 name = "flight-materials"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be83f4b6885ddb57786c546e6f4dc09206cf6d51caa07f02064f09592d380ba9"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-color",
  "flight-entity",
@@ -1030,8 +1104,7 @@ dependencies = [
 [[package]]
 name = "flight-math"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c511be9ef39150a0f708e12a6d9584f7d33d6ba5696b0c21f20a56b215f05c7f"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -1039,8 +1112,7 @@ dependencies = [
 [[package]]
 name = "flight-media"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "120bc63a81a3c378a8f8235b08a084f5e142d081c11dc2e0423f2a7a7b907685"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-audio",
  "flight-bitmap",
@@ -1056,8 +1128,7 @@ dependencies = [
 [[package]]
 name = "flight-mediasession"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "99cdd0943021dc3b273e019e6723f90c29922fe051e7420971e42bd802f10834"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1067,8 +1138,7 @@ dependencies = [
 [[package]]
 name = "flight-menu"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "30bba21efa92a2c4e143724a79459e3cb6134b6037ddea1a5c30d50d4e93a3c8"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1078,8 +1148,7 @@ dependencies = [
 [[package]]
 name = "flight-meshgeometry"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d16ff13cbc393be1043dacf9121a47babddd8883c6a0284ba7a74f708ffadd65"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1088,8 +1157,7 @@ dependencies = [
 [[package]]
 name = "flight-midi"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d350800241f29c78159e788b7c0d5993c3abd8251a3175e23bd290288b643610"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1101,8 +1169,7 @@ dependencies = [
 [[package]]
 name = "flight-motionpath"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "618517d5cf02c70abfee2570380d27b4d4fd33e06a80ccf6be5d5cff258d9569"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1112,8 +1179,7 @@ dependencies = [
 [[package]]
 name = "flight-movieclip"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d5c7dfe6264c4ec9f909ebf198d023ff3a3cc8725520809f935aa7dcd08486c1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1130,8 +1196,7 @@ dependencies = [
 [[package]]
 name = "flight-net"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "557429b8dad03784c649a95fa0580d8550e5d973f1c2437d742ee5f3a07972e5"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -1142,10 +1207,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "flight-net-cookies"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "url",
+]
+
+[[package]]
 name = "flight-node"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03af235528e2bf7212471139cac1c81b242d6e3fee21cf871eb1d154bc6c8f96"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-adjustments",
  "flight-clip",
@@ -1161,8 +1233,7 @@ dependencies = [
 [[package]]
 name = "flight-notification"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa5d2d02ff2205d1990eb240a203b2bcdec5ed4059cbc025bc4160f064fae413"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1172,8 +1243,7 @@ dependencies = [
 [[package]]
 name = "flight-particleemitter"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c4c95fb2abcbe804b158c1fe286620ec76eafd4b799f074e2fe99c52e7b5a9f"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1189,21 +1259,18 @@ dependencies = [
 [[package]]
 name = "flight-particles"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "298f9ace54e31c7542c8271772baa7cb4533a98d9aaee07995cd673360cf7f6c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
  "flight-math",
  "flight-signals",
- "flight-textureatlas",
 ]
 
 [[package]]
 name = "flight-particles-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a307b9ce48beed08760e148492a46d31010ca627ae312b325da6154d03e5fac1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-importdiagnostics",
@@ -1216,8 +1283,7 @@ dependencies = [
 [[package]]
 name = "flight-path"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b91ffd2a4fc8c40920882df8e27e0bdd234c222c5cc5fa540573891d8ddc4cf"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1226,8 +1292,7 @@ dependencies = [
 [[package]]
 name = "flight-path-boolean"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0ee70a3a34d58bcd6b378cfbfa26c91c68204b0abb4721244bc8cf527109e35"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1237,8 +1302,7 @@ dependencies = [
 [[package]]
 name = "flight-path-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "136f684b891cc0a9ff16f105a3a27f4f2859281fb6fe19fb7b6eae0fb7cd836e"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-path",
 ]
@@ -1246,8 +1310,7 @@ dependencies = [
 [[package]]
 name = "flight-permissions"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48eb9ced76106c2cd6b78dc2cee354d521491c4778a888fbd9a281ed6bae9a4f"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geolocation",
@@ -1258,8 +1321,7 @@ dependencies = [
 [[package]]
 name = "flight-physics2d"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4dbf557a03717939596762b84601a961adaf4e67842d7f8f94288908fc40999b"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-collision",
  "flight-entity",
@@ -1273,8 +1335,7 @@ dependencies = [
 [[package]]
 name = "flight-physics2d-abi"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e2e894b534cb3d76e138d23cc91124344dcbb0c994dd8d4c1b4cf2b1129fcf9"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-collision",
  "flight-entity",
@@ -1285,8 +1346,7 @@ dependencies = [
 [[package]]
 name = "flight-physics3d"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52319d9121ec88b0bfea3bc14d46680f023709c626e91055d3dcf8b64066170"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-collision",
  "flight-entity",
@@ -1300,8 +1360,7 @@ dependencies = [
 [[package]]
 name = "flight-physics3d-abi"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "04a51a4a60db7ff52a3f6e26999f6a95b974454e8e18fc0c687ab1d5ac213a86"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-collision",
  "flight-entity",
@@ -1312,8 +1371,7 @@ dependencies = [
 [[package]]
 name = "flight-picking"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39beedf60c7788d7697aa5c842b4d44f518274ade67950af36dc86654b81f942"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-camera",
  "flight-entity",
@@ -1327,8 +1385,7 @@ dependencies = [
 [[package]]
 name = "flight-platform"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "803d1c95da1816e93892f8ab5c0d3791824b4d883beda40049f1f84eec53ec99"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1337,8 +1394,7 @@ dependencies = [
 [[package]]
 name = "flight-power"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b0a6c7f75184af22b7ce4d63cec9deac55004e5b53abc4417dd9cffa35a55d2"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1348,8 +1404,7 @@ dependencies = [
 [[package]]
 name = "flight-preferences"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ccc0ec0107cd275448ea85a215bcb286b4de27806069aa2c927586258961e93c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1360,10 +1415,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "flight-print"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "flight-buffer",
+ "flight-host",
+]
+
+[[package]]
 name = "flight-protocol"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6271b6f052d5fd71609e3dc562f0e3aa85bd22c95b5dfe32928c7429ce64412"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1373,8 +1436,7 @@ dependencies = [
 [[package]]
 name = "flight-quadbatch"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef99e1331670195b5f455c612f12493a6db30e06d7432e7ce4fd20cfb623dc5d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1388,8 +1450,7 @@ dependencies = [
 [[package]]
 name = "flight-regexp"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9025289d1cf5a957e54bab31f48b98c5750adfc4b497a0581cf9b3de1d60de2c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "regress",
@@ -1398,8 +1459,7 @@ dependencies = [
 [[package]]
 name = "flight-registry"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85a9564de913c8d5abfa939099168bbc01038be41158a1e41e587e1c50683eeb"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -1407,8 +1467,7 @@ dependencies = [
 [[package]]
 name = "flight-render"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e988151d2cf515e772dc2be0380032e712f525bc40bf188a7ec6524851be674d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-adjustments",
  "flight-camera",
@@ -1435,8 +1494,7 @@ dependencies = [
 [[package]]
 name = "flight-render-gl"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c423e574aef087e88973b6a4cd46678284d922ea5158cb6b37d8feecc079b482"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-app",
  "flight-bitmap",
@@ -1464,8 +1522,7 @@ dependencies = [
 [[package]]
 name = "flight-requirement"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "570951011fc9c014f666dafa9116c60acb4a33b99755f772d7dbd70214cf4885"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -1473,8 +1530,7 @@ dependencies = [
 [[package]]
 name = "flight-requirement-catalog"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d6e3a993b0f7f5933b84f337a8053be141b2fca2a2cfe0a3f6b78303f95658c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-requirement",
@@ -1483,8 +1539,7 @@ dependencies = [
 [[package]]
 name = "flight-requirement-codegen"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b6e00bf3a645f8e79d44fa382bbc37274f8efc9647eac4ab3fbeab7092ce4a6"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-requirement",
@@ -1494,14 +1549,12 @@ dependencies = [
 [[package]]
 name = "flight-resource"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3eb9188c91d8f6b912fc2a6495efde98227916dc6c48f6cff61899d29e7a7d9d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 
 [[package]]
 name = "flight-scene-document"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4fa8d7e7aa02ed4d7ab060432809cec4d98c5fd32d4f8b92dffd0a896bb0408"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-camera",
  "flight-entity",
@@ -1517,8 +1570,7 @@ dependencies = [
 [[package]]
 name = "flight-scene2d"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53235ea0f48f1f950f87281479d8bed0bb623969efc40863f3a097022cc837f1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-animation",
  "flight-clip",
@@ -1535,8 +1587,7 @@ dependencies = [
 [[package]]
 name = "flight-scene2d-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6b36a91af59b1e7eff1650b8178d49fee49a8669c0d8eff56014ba0ad269642"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-animation",
  "flight-bitmap",
@@ -1571,8 +1622,7 @@ dependencies = [
 [[package]]
 name = "flight-scene2d-gl"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9e7da5617bd7e11df9680de14f6021992b73520a88a8e4556e4ccbccd4420124"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "bytemuck",
  "flight-bitmaptext",
@@ -1602,6 +1652,7 @@ dependencies = [
  "flight-texture",
  "flight-textureatlas",
  "flight-tilemap",
+ "flight-trianglebatch",
  "flight-velocity",
  "glow",
 ]
@@ -1609,8 +1660,7 @@ dependencies = [
 [[package]]
 name = "flight-scene2d-resources"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a222f105923dcf1db0b04f506db2c8bae3f230f9ec44899ea2af96799e0c7ec"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-audio",
  "flight-entity",
@@ -1634,8 +1684,7 @@ dependencies = [
 [[package]]
 name = "flight-scene3d"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "628b60673752fbd9c69217f72ba9699e5bf567640c090601f7193b2b22a72ab0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-adjustments",
  "flight-animation",
@@ -1655,8 +1704,7 @@ dependencies = [
 [[package]]
 name = "flight-scene3d-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50eeec30797bf2964705dde2da3ad09f85ba1d310ba1f71ccb5dc46cc26d707a"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-animation",
  "flight-buffer",
@@ -1685,8 +1733,7 @@ dependencies = [
 [[package]]
 name = "flight-scene3d-gl"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c94c1593115ea680149ff2a4af05349fc632d63878ddceba45d14dc44195b9c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-camera",
@@ -1718,8 +1765,7 @@ dependencies = [
 [[package]]
 name = "flight-scene3d-resources"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28b37f8e4145635334030d045dd9d3af8fab5d135a39512dff61e6df9d23cee9"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -1748,8 +1794,7 @@ dependencies = [
 [[package]]
 name = "flight-screen"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d63f0ae9aa762bc083a29ff0b9d977226778185a665ce22ffdca665ae2e13eb2"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1760,12 +1805,12 @@ dependencies = [
 [[package]]
 name = "flight-sdk"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a910dd275dfd5e7508a028927affc173836186ff1b5fdf77133dc8ace5c67a98"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-abc",
  "flight-accessibility",
  "flight-adjustments",
+ "flight-amf",
  "flight-animation",
  "flight-app",
  "flight-assets",
@@ -1829,6 +1874,7 @@ dependencies = [
  "flight-motionpath",
  "flight-movieclip",
  "flight-net",
+ "flight-net-cookies",
  "flight-node",
  "flight-notification",
  "flight-particleemitter",
@@ -1846,6 +1892,7 @@ dependencies = [
  "flight-platform",
  "flight-power",
  "flight-preferences",
+ "flight-print",
  "flight-protocol",
  "flight-quadbatch",
  "flight-regexp",
@@ -1906,6 +1953,7 @@ dependencies = [
  "flight-timeline",
  "flight-tokens",
  "flight-tray",
+ "flight-trianglebatch",
  "flight-tween",
  "flight-updater",
  "flight-useragent",
@@ -1918,8 +1966,7 @@ dependencies = [
 [[package]]
 name = "flight-selection"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88a64208b33e31d5da3b28878b4e0f5c666c9a9e22c68661eb7be73d21e8ca03"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1931,8 +1978,7 @@ dependencies = [
 [[package]]
 name = "flight-sensors"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a92e6f1cecf369919359635432df845f650d38017b614bc24bf749218962ad2e"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1943,8 +1989,7 @@ dependencies = [
 [[package]]
 name = "flight-shading"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1886ad9903d419ada2e0048602a218691041d3ad7031c07a3d337fd986158dd3"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1955,8 +2000,7 @@ dependencies = [
 [[package]]
 name = "flight-shape"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "411dd80b5893fa81ee9e29afec724db80c911e46dbf05ab5e70c88e87d05ac7d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-animation",
  "flight-entity",
@@ -1972,8 +2016,7 @@ dependencies = [
 [[package]]
 name = "flight-shape-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2d4c21f3bfafe7a463f5efe60a179ccb1c0992bb827412e16a36b158f8db6208"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -1987,8 +2030,7 @@ dependencies = [
 [[package]]
 name = "flight-share"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79cc844a4aee28b1272fe8a4c9df950a04cd55dda7ffa3d8ef74f4b6271fca88"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -1998,8 +2040,7 @@ dependencies = [
 [[package]]
 name = "flight-shell"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbf8dc95688dffaeccdbe42f1fc4a075a19e0b12ee625b429d86e299d522acfa"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -2011,8 +2052,7 @@ dependencies = [
 [[package]]
 name = "flight-shortcut"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25693249820def7c96ba06d9e3fb8342b76a1e7ff4f38e3c1ad04a9dc258f989"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -2023,8 +2063,7 @@ dependencies = [
 [[package]]
 name = "flight-signals"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a119477880aa3f26aa631aea77ba90060d6dec300f360b4b5842722b7ab2aa2"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -2032,8 +2071,7 @@ dependencies = [
 [[package]]
 name = "flight-skeleton2d"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51e0751956249388c6ca86bc14015e7c88da54a9cad75ad38ce143968e1458ab"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-animation",
  "flight-entity",
@@ -2048,8 +2086,7 @@ dependencies = [
 [[package]]
 name = "flight-skeleton2d-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "371e8361c1855e87e1e57ae541e6e326f1fad12090bcc92fc13acb5a4264bdf4"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-animation",
  "flight-buffer",
@@ -2066,8 +2103,7 @@ dependencies = [
 [[package]]
 name = "flight-skeleton3d"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a8c546782344c767390b2c0af970ef33f6904ced2c29fd332fb33c7690987d8"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2080,8 +2116,7 @@ dependencies = [
 [[package]]
 name = "flight-snapshot"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5a26acb29e4628b04870fcbb9dccbf5a9e5042ba7bd3e8c4be3a6b1a34a3e936"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -2090,8 +2125,7 @@ dependencies = [
 [[package]]
 name = "flight-socket"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7df201d44a32ae8458c0911b2af986ec4a1271d379432dbf48e416392fd76b9e"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -2104,18 +2138,15 @@ dependencies = [
 [[package]]
 name = "flight-spatial"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1425e26ba0af12d9f6b3ba55fc7f69b3fdaa19bfcc0f80582f48422bfdcc8bf5"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
- "flight-geometry",
 ]
 
 [[package]]
 name = "flight-spring"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1293cff073212485c4db393f26fb0dcb9bde08a124dadec3af01fc4fcaf3aaa"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2124,8 +2155,7 @@ dependencies = [
 [[package]]
 name = "flight-spritesheet"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f65805a81cc3cf5699afe9a03053963d47bad097ec2ffc4e1be6d921d3dd3029"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-regexp",
@@ -2136,8 +2166,7 @@ dependencies = [
 [[package]]
 name = "flight-spritesheet-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "170fbfe3eea8132d5a86146dca12548a0b2875aee82c9262867cef09d9e37156"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-importdiagnostics",
@@ -2155,8 +2184,7 @@ dependencies = [
 [[package]]
 name = "flight-statechart"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5817e9ad8a019a9c143b75f41afa0f9ff4322b94b75a3328d16e98f40457da6c"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -2166,8 +2194,7 @@ dependencies = [
 [[package]]
 name = "flight-statusbar"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1b634a540399ee2078eb07d497267f1c0040d82b1e0701f285db1ac2f7734e17"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -2177,8 +2204,7 @@ dependencies = [
 [[package]]
 name = "flight-stream"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "026c3e0652257926a7fc266bd53b6003b62d2569662afc028acd0057823853b8"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "futures",
@@ -2187,8 +2213,7 @@ dependencies = [
 [[package]]
 name = "flight-surface"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a340388363845b44fa7a54564845ca76c484b5933772baebc5af409c9bde35e"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-app",
  "flight-entity",
@@ -2199,8 +2224,7 @@ dependencies = [
 [[package]]
 name = "flight-swf"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2abd700922b27d4907910e5574affdde24b17c9bd36bee45be9501508bf0dbbc"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-abc",
  "flight-adjustments",
@@ -2237,8 +2261,7 @@ dependencies = [
 [[package]]
 name = "flight-text"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51c4fa2f136df9840efbbd4cb4780d1cdc9c2b8be05dbf5bb460c709fc128e03"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2254,8 +2277,7 @@ dependencies = [
 [[package]]
 name = "flight-text-markup"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd8a11ba678cace83e28da45ac9998307255eb12fbb81671c36bc2e65aad5cf2"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-color",
  "flight-entity",
@@ -2267,8 +2289,7 @@ dependencies = [
 [[package]]
 name = "flight-textbidi"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b636611ec10dfc6f09219d888b0601a97bfed0f643175c5b52dfc9a8e717c00"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-log",
@@ -2277,8 +2298,7 @@ dependencies = [
 [[package]]
 name = "flight-textformat"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66f6f184f0daef8e50ee331edc74b5e18142aa59d6e75071a059b0747085e561"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -2286,8 +2306,7 @@ dependencies = [
 [[package]]
 name = "flight-textinput"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20302172f82a29be08652d7e5c124926090e774fb30d28e2e36623436cae1792"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2303,8 +2322,7 @@ dependencies = [
 [[package]]
 name = "flight-textlayout"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "37e0a7240cbb7b3b6a36ccd6ccc4985f31316c59904b2fa9acdd3e9565360ef4"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2315,8 +2333,7 @@ dependencies = [
 [[package]]
 name = "flight-textsegment"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ad4ab337c2c76bac91491ab0e346ac17354e419a11873667d1c6c66a02b3e71"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-host",
  "flight-log",
@@ -2326,8 +2343,7 @@ dependencies = [
 [[package]]
 name = "flight-textshaper"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "55cc3c9c59712807734041dd0423f6e7eb798bdf775c98332cabe92ba723697d"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-font",
@@ -2340,8 +2356,7 @@ dependencies = [
 [[package]]
 name = "flight-texture"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7e98d7f5854d2628232cd9419dfc2b3303f40e7af580c381e634d9e4fc01679f"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2350,8 +2365,7 @@ dependencies = [
 [[package]]
 name = "flight-texture-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a45ff8266faa4843ec080d303c03d0a7ec9bc7eb4eea52d1443841668b11afa8"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-buffer",
  "flight-entity",
@@ -2360,8 +2374,7 @@ dependencies = [
 [[package]]
 name = "flight-textureatlas"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "51b85412a47bc0d8e1c9e7fb2d639c6ff2bf86f64de8e53155fa7dd8cf2efff0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-buffer",
@@ -2376,8 +2389,7 @@ dependencies = [
 [[package]]
 name = "flight-textureatlas-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35fbb9612da8456c5616882f3960717e1611df58a0cb9032d734c6b3bf5f59ad"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-registry",
@@ -2391,8 +2403,7 @@ dependencies = [
 [[package]]
 name = "flight-tilemap"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bebbf66fbc7f9804cf90e71db2a9c13147bbb6e7fc86a4cb854dfac4f6024efc"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2406,8 +2417,7 @@ dependencies = [
 [[package]]
 name = "flight-tilemap-formats"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8af5090be83978cc12db1463024baa1c9a0b154ae4f3b372368947466c68cc0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2423,8 +2433,7 @@ dependencies = [
 [[package]]
 name = "flight-timeline"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0e12c213c9db23adab869185c2784aace3be58c387d08b9c87fbda1a81daf4b1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-audio",
  "flight-entity",
@@ -2435,8 +2444,7 @@ dependencies = [
 [[package]]
 name = "flight-tokens"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d9feec5b76bf6eea2b8192142decb87d12763a444768bb573f1a98971254205"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-registry",
@@ -2447,8 +2455,7 @@ dependencies = [
 [[package]]
 name = "flight-tray"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4759b68386b6c60e0d2eab0f0f832eb145bdb35424b5fade1e56159069079add"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2460,10 +2467,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "flight-trianglebatch"
+version = "0.6.0"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
+dependencies = [
+ "flight-entity",
+ "flight-geometry",
+ "flight-log",
+ "flight-node",
+ "flight-scene2d",
+ "flight-signals",
+ "flight-texture",
+]
+
+[[package]]
 name = "flight-tween"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "025d632775fa70bcc8125682b2f43769056d46d222c5285873f4e52c1def6e56"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-easing",
  "flight-entity",
@@ -2473,8 +2493,7 @@ dependencies = [
 [[package]]
 name = "flight-updater"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d84ca2498e010cd1eb40632e5fc4c18f3cb0192a589561cd3da9b13d8731cd6"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-host",
@@ -2483,8 +2502,7 @@ dependencies = [
 [[package]]
 name = "flight-useragent"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c13cf5a2d4b73a14fd9fbebe97ecaed4085586553b14f1ec8bdff0f10a32366"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-platform",
@@ -2493,8 +2511,7 @@ dependencies = [
 [[package]]
 name = "flight-velocity"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c44afa564f4537dfe2e1f788f5a0d0d9503756db24677d4ec3b78683da8482af"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
  "flight-geometry",
@@ -2504,8 +2521,7 @@ dependencies = [
 [[package]]
 name = "flight-video"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47c6876f648ac47754c5ca4a0d2b6b7dd403c8fa58ca44c9522ad6b34e5e1f52"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-bitmap",
  "flight-buffer",
@@ -2521,14 +2537,12 @@ dependencies = [
 [[package]]
 name = "flight-webcam"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e35a6f2f4fb652906d80cce2c5a74d59ec94ae9e27c019a21d4c9d7ac3031eb1"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 
 [[package]]
 name = "flight-xml"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f5e8dfe2b1c2480cbfbd1a69889aaaf1621268f08d46d0c51ca55cc9b9b1c959"
+source = "git+https://github.com/flighthq/flight.git?rev=4b6f691af0f46589afee5903a307993d08ecec3c#4b6f691af0f46589afee5903a307993d08ecec3c"
 dependencies = [
  "flight-entity",
 ]
@@ -2802,6 +2816,8 @@ name = "horse-stacker-rust-winit"
 version = "0.1.0"
 dependencies = [
  "ab_glyph",
+ "flight-host-audio-codecs",
+ "flight-host-cpal",
  "flight-sdk",
  "glow",
  "glutin",
@@ -3068,6 +3084,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
+name = "mach2"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dae608c151f68243f2b000364e1f7b186d9c29845f7d2d85bd31b9ad77ad552b"
+
+[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3081,6 +3103,21 @@ checksum = "6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157"
 dependencies = [
  "libc",
 ]
+
+[[package]]
+name = "nanomp3"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "acd9a8d0592a17ee5211aae2f976e6dc2f6846135d1f49665b3f19a7afd23435"
+dependencies = [
+ "nanomp3-core",
+]
+
+[[package]]
+name = "nanomp3-core"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "63fa2238e662d3d3c1a71168b3278f23422cf9bf76f6943ee6b1c2581d74eb5c"
 
 [[package]]
 name = "ndk"
@@ -3110,6 +3147,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873"
 dependencies = [
  "jni-sys 0.3.1",
+]
+
+[[package]]
+name = "num-derive"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed3955f1a9c7c0c15e092f9c887db08b1fc683305fdf6eb6684f22555355e202"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "num-traits"
+version = "0.2.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+dependencies = [
+ "autocfg",
 ]
 
 [[package]]
@@ -3166,7 +3223,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e4e89ad9e3d7d297152b17d39ed92cd50ca8063a89a9fa569046d41568891eff"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "libc",
  "objc2 0.5.3",
  "objc2-core-data",
@@ -3188,13 +3245,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-audio-toolbox"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6948501a91121d6399b79abaa33a8aa4ea7857fe019f341b8c23ad6e81b79b08"
+dependencies = [
+ "bitflags 2.13.2",
+ "libc",
+ "objc2 0.6.5",
+ "objc2-core-audio",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
+name = "objc2-avf-audio"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "13a380031deed8e99db00065c45937da434ca987c034e13b87e4441f9e4090be"
+dependencies = [
+ "bitflags 2.13.2",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
 name = "objc2-cloud-kit"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "74dd3b56391c7a0596a295029734d3c1c5e7e510a4cb30245f8221ccea96b009"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-core-location",
  "objc2-foundation 0.2.2",
@@ -3206,9 +3289,32 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a5ff520e9c33812fd374d8deecef01d4a840e7b41862d849513de77e44aa4889"
 dependencies = [
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
+]
+
+[[package]]
+name = "objc2-core-audio"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1eebcea8b0dbff5f7c8504f3107c68fc061a3eb44932051c8cf8a68d969c3b2"
+dependencies = [
+ "dispatch2",
+ "objc2 0.6.5",
+ "objc2-core-audio-types",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
+name = "objc2-core-audio-types"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a89f2ec274a0cf4a32642b2991e8b351a404d290da87bb6a9a9d8632490bd1c"
+dependencies = [
+ "bitflags 2.13.2",
+ "objc2 0.6.5",
 ]
 
 [[package]]
@@ -3218,7 +3324,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "617fbf49e071c178c0b24c080767db52958f716d9eabdf0890523aeae54773ef"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3230,7 +3336,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536"
 dependencies = [
  "bitflags 2.13.2",
+ "block2 0.6.2",
  "dispatch2",
+ "libc",
  "objc2 0.6.5",
 ]
 
@@ -3240,7 +3348,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "55260963a527c99f1819c4f8e3b47fe04f9650694ef348ffd2227e8196d34c80"
 dependencies = [
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
  "objc2-metal",
@@ -3252,7 +3360,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "000cfee34e683244f284252ee206a27953279d370e309649dc3ee317b37e5781"
 dependencies = [
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-contacts",
  "objc2-foundation 0.2.2",
@@ -3271,7 +3379,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0ee638a5da3799329310ad4cfa62fbf045d5f56e3ef5ba4149e7452dcf89d5a8"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "dispatch",
  "libc",
  "objc2 0.5.3",
@@ -3284,6 +3392,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272"
 dependencies = [
  "bitflags 2.13.2",
+ "block2 0.6.2",
+ "libc",
  "objc2 0.6.5",
  "objc2-core-foundation",
 ]
@@ -3294,7 +3404,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a1a1ae721c5e35be65f01a03b6d2ac13a54cb4fa70d8a5da293d7b0020261398"
 dependencies = [
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-app-kit 0.2.2",
  "objc2-foundation 0.2.2",
@@ -3307,7 +3417,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dd0cba1276f6023976a406a14ffa85e1fdd19df6b0f737b063b95f6c8c7aadd6"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3319,7 +3429,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e42bee7bff906b14b167da2bac5efe6b6a07e6f7c0a21a7308d40c960242dc7a"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
  "objc2-metal",
@@ -3342,7 +3452,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8bb46798b20cd6b91cbd113524c490f1686f4c4e8f49502431415f3512e2b6f"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-cloud-kit",
  "objc2-core-data",
@@ -3362,7 +3472,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "44fa5f9748dbfe1ca6c0b79ad20725a11eca7c2218bceb4b005cb1be26273bfe"
 dependencies = [
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-foundation 0.2.2",
 ]
@@ -3374,7 +3484,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "76cfcbf642358e8689af64cee815d139339f3ed8ad05103ed5eaf73db8d84cb3"
 dependencies = [
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "objc2 0.5.3",
  "objc2-core-location",
  "objc2-foundation 0.2.2",
@@ -4210,10 +4320,105 @@ dependencies = [
 ]
 
 [[package]]
+name = "windows"
+version = "0.62.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "527fadee13e0c05939a6a05d5bd6eec6cd2e3dbd648b9f8e447c6518133d8580"
+dependencies = [
+ "windows-collections",
+ "windows-core",
+ "windows-future",
+ "windows-numerics",
+]
+
+[[package]]
+name = "windows-collections"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "23b2d95af1a8a14a3c7367e1ed4fc9c20e0a26e79551b1454d72583c97cc6610"
+dependencies = [
+ "windows-core",
+]
+
+[[package]]
+name = "windows-core"
+version = "0.62.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
+dependencies = [
+ "windows-implement",
+ "windows-interface",
+ "windows-link",
+ "windows-result",
+ "windows-strings",
+]
+
+[[package]]
+name = "windows-future"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb"
+dependencies = [
+ "windows-core",
+ "windows-link",
+ "windows-threading",
+]
+
+[[package]]
+name = "windows-implement"
+version = "0.60.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "053e2e040ab57b9dc951b72c264860db7eb3b0200ba345b4e4c3b14f67855ddf"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "windows-interface"
+version = "0.59.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3f316c4a2570ba26bbec722032c4099d8c8bc095efccdc15688708623367e358"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "windows-link"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+
+[[package]]
+name = "windows-numerics"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26"
+dependencies = [
+ "windows-core",
+ "windows-link",
+]
+
+[[package]]
+name = "windows-result"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
+dependencies = [
+ "windows-link",
+]
+
+[[package]]
+name = "windows-strings"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
+dependencies = [
+ "windows-link",
+]
 
 [[package]]
 name = "windows-sys"
@@ -4256,6 +4461,15 @@ dependencies = [
  "windows_x86_64_gnu",
  "windows_x86_64_gnullvm",
  "windows_x86_64_msvc",
+]
+
+[[package]]
+name = "windows-threading"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37"
+dependencies = [
+ "windows-link",
 ]
 
 [[package]]
@@ -4316,7 +4530,7 @@ dependencies = [
  "android-activity",
  "atomic-waker",
  "bitflags 2.13.2",
- "block2",
+ "block2 0.5.1",
  "bytemuck",
  "calloop",
  "cfg_aliases",

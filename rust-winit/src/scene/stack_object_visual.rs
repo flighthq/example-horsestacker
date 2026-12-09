@@ -99,7 +99,7 @@ impl StackObjectVisuals {
         kind: StackObjectKind,
         variant_index: usize,
         material_mapper: Option<MaterialMapper>,
-        alpha: f32,
+        alpha: f64,
     ) -> Result<NodeRef, String> {
         let pivot = create_group(None);
         as_node3d_ref(&pivot)
@@ -107,7 +107,7 @@ impl StackObjectVisuals {
             .write()
             .unwrap()
             .node3d_fields_mut()
-            .alpha = alpha;
+            .alpha = alpha as f32;
 
         if kind != StackObjectKind::Horse {
             let farm_kind = farm_prop_kind(kind).expect("non-horse kind is a farm prop");
@@ -162,17 +162,17 @@ impl StackObjectVisuals {
         &self,
         node: &NodeRef,
         kind: StackObjectKind,
-        x: f32,
-        physics_y: f32,
-        angle: f32,
+        x: f64,
+        physics_y: f64,
+        angle: f64,
     ) {
         let node3d = as_node3d_ref(node).expect("stack visual is Node3D");
         {
             let mut node3d = node3d.write().unwrap();
             let fields = node3d.node3d_fields_mut();
-            fields.position.x = STACK_X as f32;
-            fields.position.y = STACK_BASE_Y as f32 + physics_y + visual_offset_y(kind);
-            fields.position.z = STACK_Z as f32 - x;
+            fields.position.x = STACK_X;
+            fields.position.y = STACK_BASE_Y + physics_y + visual_offset_y(kind);
+            fields.position.z = STACK_Z - x;
             set_quaternion_from_euler(
                 &mut fields.rotation,
                 if kind == StackObjectKind::Chickens {
@@ -192,9 +192,9 @@ impl StackObjectVisuals {
         &mut self,
         handle: &mut StackVisualHandle,
         kind: StackObjectKind,
-        x: f32,
-        physics_y: f32,
-        angle: f32,
+        x: f64,
+        physics_y: f64,
+        angle: f64,
     ) {
         let Some(batch) = self.batches.get_mut(&handle.batch_key) else {
             return;
@@ -210,7 +210,7 @@ impl StackObjectVisuals {
         };
 
         self.tmp_position.x = 0.0;
-        self.tmp_position.y = STACK_BASE_Y as f32 + physics_y + visual_offset_y(kind);
+        self.tmp_position.y = STACK_BASE_Y + physics_y + visual_offset_y(kind);
         self.tmp_position.z = -x;
         set_quaternion_from_euler(
             &mut self.tmp_rotation,
@@ -296,8 +296,8 @@ impl StackObjectVisuals {
                 create_instanced_mesh(part.geometry, part.materials, Some(INITIAL_CAPACITY));
             {
                 let mut instanced_mesh_fields = instanced_mesh.write().unwrap();
-                instanced_mesh_fields.position.x = STACK_X as f32;
-                instanced_mesh_fields.position.z = STACK_Z as f32;
+                instanced_mesh_fields.position.x = STACK_X;
+                instanced_mesh_fields.position.z = STACK_Z;
             }
             let instanced_node: NodeRef = instanced_mesh.clone();
             invalidate_node_local_transform(&instanced_node);
@@ -398,10 +398,10 @@ fn create_horse_model_transform() -> NodeRef {
         let node3d = as_node3d_ref(&model_transform).expect("horse model transform is Node3D");
         let mut model_transform_fields = node3d.write().unwrap();
         let fields = model_transform_fields.node3d_fields_mut();
-        fields.scale.x = HORSE_SCALE as f32;
-        fields.scale.y = HORSE_SCALE as f32;
-        fields.scale.z = HORSE_SCALE as f32;
-        fields.position.y = -HORSE_VISUAL_CENTER_Y as f32;
+        fields.scale.x = HORSE_SCALE;
+        fields.scale.y = HORSE_SCALE;
+        fields.scale.z = HORSE_SCALE;
+        fields.position.y = -HORSE_VISUAL_CENTER_Y;
         set_quaternion_from_euler(&mut fields.rotation, 0.0, 0.0, 0.0, EulerOrder::XYZ);
     }
     invalidate_node_local_transform(&model_transform);
@@ -423,8 +423,8 @@ const fn farm_prop_kind(kind: StackObjectKind) -> Option<FarmPropKind> {
     }
 }
 
-fn visual_offset_y(kind: StackObjectKind) -> f32 {
-    get_collider_centroid_offset_y(kind).unwrap_or(0.0) as f32
+fn visual_offset_y(kind: StackObjectKind) -> f64 {
+    get_collider_centroid_offset_y(kind).unwrap_or(0.0)
 }
 
 const fn stack_object_key(kind: StackObjectKind) -> &'static str {
@@ -477,11 +477,11 @@ mod tests {
         visuals.set_transform(&preview, StackObjectKind::Hay, 0.25, 0.4, 0.2);
         let preview = as_node3d_ref(&preview).unwrap();
         let preview = preview.read().unwrap();
-        assert_eq!(preview.node3d_fields().position.x, STACK_X as f32);
-        assert_eq!(preview.node3d_fields().position.z, STACK_Z as f32 - 0.25);
-        let expected_y = STACK_BASE_Y as f32
+        assert_eq!(preview.node3d_fields().position.x, STACK_X);
+        assert_eq!(preview.node3d_fields().position.z, STACK_Z - 0.25);
+        let expected_y = STACK_BASE_Y
             + 0.4
-            + get_collider_centroid_offset_y(StackObjectKind::Hay).unwrap_or(0.0) as f32;
+            + get_collider_centroid_offset_y(StackObjectKind::Hay).unwrap_or(0.0);
         assert!((preview.node3d_fields().position.y - expected_y).abs() < 1e-6);
     }
 }

@@ -177,7 +177,7 @@ impl LandingIndicator {
             return;
         }
         self.preview_top_y = y + get_stack_object_vertical_extent(kind, piece_angle);
-        visuals.set_transform(ghost, kind, x as f32, y as f32, piece_angle as f32);
+        visuals.set_transform(ghost, kind, x, y, piece_angle);
         self.update_radiance(x, y, now);
     }
 
@@ -208,7 +208,7 @@ impl LandingIndicator {
                 &mut halo.rotation,
                 0.0,
                 0.0,
-                std::f32::consts::FRAC_PI_2,
+                std::f64::consts::FRAC_PI_2,
                 EulerOrder::XYZ,
             );
         }
@@ -270,27 +270,27 @@ impl LandingIndicator {
         let pulse = if prefers_reduced_motion() {
             1.0
         } else {
-            1.0 + (now * 0.006).sin() as f32 * 0.025
+            1.0 + (now * 0.006).sin() * 0.025
         };
         set_enabled(radiance, true);
-        set_node3d_alpha(radiance, 0.48 + (now * 0.008).sin() as f32 * 0.055);
+        set_node3d_alpha(radiance, (0.48 + (now * 0.008).sin() * 0.055) as f32);
         {
             let radiance = as_node3d_ref(radiance).expect("radiance is Node3D");
             let mut radiance = radiance.write().unwrap();
             let fields = radiance.node3d_fields_mut();
-            fields.position.x = STACK_X as f32 + 0.006;
-            fields.position.y = (STACK_BASE_Y + physics_y) as f32;
-            fields.position.z = (STACK_Z - x) as f32;
+            fields.position.x = STACK_X + 0.006;
+            fields.position.y = STACK_BASE_Y + physics_y;
+            fields.position.z = STACK_Z - x;
             fields.scale.x = pulse;
             fields.scale.y = pulse;
             fields.scale.z = pulse;
         }
         invalidate_node_local_transform(radiance);
         let mut light = self.indicator_light.write().unwrap();
-        light.position.x = STACK_X as f32 + 0.1;
-        light.position.y = (STACK_BASE_Y + physics_y) as f32 + 0.09;
-        light.position.z = (STACK_Z - x) as f32;
-        light.intensity = 0.34 + (now * 0.008).sin() as f32 * 0.07;
+        light.position.x = STACK_X + 0.1;
+        light.position.y = (STACK_BASE_Y + physics_y) + 0.09;
+        light.position.z = STACK_Z - x;
+        light.intensity = 0.34 + (now * 0.008).sin() * 0.07;
     }
 }
 

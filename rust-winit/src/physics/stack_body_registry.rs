@@ -10,8 +10,8 @@ use super::StackObjectKind;
 pub struct StackBodyRegistry {
     kinds: HashMap<i32, StackObjectKind>,
     quiet: HashMap<i32, f64>,
-    inertia: HashMap<i32, f32>,
-    anchors: HashMap<i32, f32>,
+    inertia: HashMap<i32, f64>,
+    anchors: HashMap<i32, f64>,
 }
 
 /// Defaults to `Horse` for a body this registry never saw, matching the largest TS profile.
@@ -47,19 +47,19 @@ pub fn set_stack_body_quiet(registry: &mut StackBodyRegistry, body: &RigidBody2D
     registry.quiet.insert(body.index, seconds);
 }
 
-pub fn get_stack_body_inertia(registry: &StackBodyRegistry, body: &RigidBody2D) -> Option<f32> {
+pub fn get_stack_body_inertia(registry: &StackBodyRegistry, body: &RigidBody2D) -> Option<f64> {
     registry.inertia.get(&body.index).copied()
 }
 
-pub fn set_stack_body_inertia(registry: &mut StackBodyRegistry, body: &RigidBody2D, inertia: f32) {
+pub fn set_stack_body_inertia(registry: &mut StackBodyRegistry, body: &RigidBody2D, inertia: f64) {
     registry.inertia.insert(body.index, inertia);
 }
 
-pub fn get_stack_body_anchor(registry: &StackBodyRegistry, body: &RigidBody2D) -> Option<f32> {
+pub fn get_stack_body_anchor(registry: &StackBodyRegistry, body: &RigidBody2D) -> Option<f64> {
     registry.anchors.get(&body.index).copied()
 }
 
-pub fn set_stack_body_anchor(registry: &mut StackBodyRegistry, body: &RigidBody2D, x: f32) {
+pub fn set_stack_body_anchor(registry: &mut StackBodyRegistry, body: &RigidBody2D, x: f64) {
     registry.anchors.insert(body.index, x);
 }
 

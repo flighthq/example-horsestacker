@@ -78,12 +78,12 @@ pub fn get_stack_object_support_extent(kind: StackObjectKind, angle: f64) -> f64
 
 #[cfg(feature = "flight-physics")]
 pub fn get_stack_body_vertical_extent(registry: &StackBodyRegistry, body: &RigidBody2D) -> f64 {
-    get_stack_object_vertical_extent(get_stack_body_kind(registry, body), f64::from(body.angle))
+    get_stack_object_vertical_extent(get_stack_body_kind(registry, body), body.angle)
 }
 
 #[cfg(feature = "flight-physics")]
 pub fn get_stack_body_support_extent(registry: &StackBodyRegistry, body: &RigidBody2D) -> f64 {
-    get_stack_object_support_extent(get_stack_body_kind(registry, body), f64::from(body.angle))
+    get_stack_object_support_extent(get_stack_body_kind(registry, body), body.angle)
 }
 
 #[cfg(feature = "flight-physics")]

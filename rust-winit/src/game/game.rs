@@ -415,12 +415,12 @@ impl Game {
                 continue;
             }
             let body = object.body.read().unwrap();
-            if (f64::from(body.x) - x).abs()
+            if (body.x - x).abs()
                 >= half_width + get_stack_body_half_width(&self.physics_world.body_registry, &body)
             {
                 continue;
             }
-            if (f64::from(body.y) - y).abs()
+            if (body.y - y).abs()
                 >= vertical
                     + get_stack_body_vertical_extent(&self.physics_world.body_registry, &body)
             {
@@ -468,13 +468,13 @@ impl Game {
                 continue;
             }
             let body = object.body.read().unwrap();
-            if (f64::from(body.x) - x).abs()
+            if (body.x - x).abs()
                 >= half_width + get_stack_body_half_width(&self.physics_world.body_registry, &body)
             {
                 continue;
             }
-            let top = f64::from(body.y)
-                + get_stack_body_vertical_extent(&self.physics_world.body_registry, &body);
+            let top =
+                body.y + get_stack_body_vertical_extent(&self.physics_world.body_registry, &body);
             ceiling = Some(ceiling.map_or(top, |value| value.max(top)));
         }
         ceiling
@@ -504,15 +504,14 @@ impl Game {
             let horizontal_reach = active_half_width
                 + get_stack_body_half_width(&self.physics_world.body_registry, &body);
             if object.lost
-                || f64::from(body.y) < get_ground_y(self.ground_profile.as_ref(), f64::from(body.x))
-                || (f64::from(body.x) - x).abs() > horizontal_reach * 0.92
+                || body.y < get_ground_y(self.ground_profile.as_ref(), body.x)
+                || (body.x - x).abs() > horizontal_reach * 0.92
                 || body.velocity_y.abs() > 1.2
             {
                 continue;
             }
             surface_y = surface_y.max(
-                f64::from(body.y)
-                    + get_stack_body_support_extent(&self.physics_world.body_registry, &body),
+                body.y + get_stack_body_support_extent(&self.physics_world.body_registry, &body),
             );
         }
         surface_y
@@ -623,9 +622,9 @@ impl Game {
         deps.visuals.set_piece_transform(
             &mut handle,
             current.kind,
-            current.x as f32,
-            current.y as f32,
-            current.angle as f32,
+            current.x,
+            current.y,
+            current.angle,
         );
         self.stacked_objects.push(StackedObject {
             body,
@@ -737,7 +736,7 @@ impl Game {
         };
         self.last_impact_at = now;
         deps.particles
-            .burst_dust(point.x, STACK_BASE_Y as f32 + point.y);
+            .burst_dust(point.x as f32, (STACK_BASE_Y + point.y) as f32);
     }
 
     fn step_game_physics(&mut self, deps: &mut GameDeps<'_>, now: f64, delta_time: f64) {
@@ -761,12 +760,12 @@ impl Game {
             let (x, y, angle, vx, vy, angular_velocity, index) = {
                 let body = object.body.read().unwrap();
                 (
-                    f64::from(body.x),
-                    f64::from(body.y),
-                    f64::from(body.angle),
-                    f64::from(body.velocity_x),
-                    f64::from(body.velocity_y),
-                    f64::from(body.angular_velocity),
+                    body.x,
+                    body.y,
+                    body.angle,
+                    body.velocity_x,
+                    body.velocity_y,
+                    body.angular_velocity,
                     body.index,
                 )
             };
@@ -812,9 +811,9 @@ impl Game {
             deps.visuals.set_piece_transform(
                 &mut object.handle,
                 object.kind,
-                (x + phase.sin() * 0.0016 * sway) as f32,
-                y as f32,
-                (angle + (phase * 0.77 + 1.3).sin() * 0.010 * sway) as f32,
+                x + phase.sin() * 0.0016 * sway,
+                y,
+                angle + (phase * 0.77 + 1.3).sin() * 0.010 * sway,
             );
             retained.push(object);
         }

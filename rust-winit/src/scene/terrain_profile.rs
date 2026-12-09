@@ -30,8 +30,8 @@ impl From<TerrainProfile> for GroundProfile {
 
 const GROUND_MATERIALS: [&str; 2] = ["Ground", "Ground2"];
 const SAMPLE_COUNT: usize = 80;
-const RAY_START_Y: f32 = 4.0;
-const MIN_WALKABLE_NORMAL_Y: f32 = 0.5;
+const RAY_START_Y: f64 = 4.0;
+const MIN_WALKABLE_NORMAL_Y: f64 = 0.5;
 
 fn is_ground_mesh(mesh: &Mesh) -> bool {
     mesh.materials.read().unwrap().iter().any(|material| {
@@ -48,7 +48,7 @@ pub fn sample_farm_terrain(farm: &Scene3D) -> Option<TerrainProfile> {
     let mut heights = vec![f64::NAN; SAMPLE_COUNT];
     let mut ray = create_ray3d(0.0, 0.0, 0.0, 0.0, -1.0, 0.0);
     let mut hit = create_scene3d_hit();
-    let mut origin = create_vector3(STACK_X as f32, RAY_START_Y, 0.0);
+    let mut origin = create_vector3(STACK_X, RAY_START_Y, 0.0);
     let down = create_vector3(0.0, -1.0, 0.0);
     let options = Scene3DPickOptions {
         cull_backfaces: Some(false),
@@ -58,7 +58,7 @@ pub fn sample_farm_terrain(farm: &Scene3D) -> Option<TerrainProfile> {
     let farm_root: NodeRef = farm.root.clone();
     for (sample, height) in heights.iter_mut().enumerate() {
         let physics_x = min_x + step * sample as f64;
-        origin.z = STACK_Z as f32 - physics_x as f32;
+        origin.z = STACK_Z - physics_x;
         set_ray3d(&mut ray, &origin, &down);
         if !pick_scene3d_with_ray3d(&mut hit, &farm_root, &ray, Some(&options)) {
             continue;
@@ -70,7 +70,7 @@ pub fn sample_farm_terrain(farm: &Scene3D) -> Option<TerrainProfile> {
         if normal_length < 1e-12 || hit.normal_y.abs() / normal_length < MIN_WALKABLE_NORMAL_Y {
             continue;
         }
-        *height = f64::from(hit.point_y) - STACK_BASE_Y;
+        *height = hit.point_y - STACK_BASE_Y;
     }
     fill_gaps(&mut heights).then_some(TerrainProfile {
         heights,

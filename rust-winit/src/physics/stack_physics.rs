@@ -1,6 +1,6 @@
 //! The stack physics world, corresponding declaration-for-declaration with `stackPhysics.ts`.
 
-pub const PHYSICS_GRAVITY: f32 = 10.8;
+pub const PHYSICS_GRAVITY: f64 = 10.8;
 pub const PHYSICS_STEP: f64 = 1.0 / 60.0;
 pub const FINAL_SETTLE_SECONDS: f64 = 2.35;
 
@@ -54,19 +54,19 @@ mod flight {
         set_stack_body_inertia, set_stack_body_kind, set_stack_body_quiet,
     };
 
-    const PHYSICS_GRID_CELL_SIZE: f32 = 0.2;
+    const PHYSICS_GRID_CELL_SIZE: f64 = 0.2;
     const GROUND_SKIRT: f64 = 0.35;
-    const STILL_LINEAR: f32 = 0.35;
-    const STILL_ANGULAR: f32 = 1.1;
+    const STILL_LINEAR: f64 = 0.35;
+    const STILL_ANGULAR: f64 = 1.1;
     const SETTLE_DELAY: f64 = 0.5;
     const SETTLE_RAMP: f64 = 1.6;
-    const ASSIST_ANGULAR: f32 = 16.5;
-    const ASSIST_LINEAR: f32 = 3.3;
-    const ASSIST_INERTIA: f32 = 10.0;
-    const COHESION_PULL: f32 = 78.0;
-    const COHESION_GRIP: f32 = 21.0;
-    const COHESION_DEADZONE: f32 = 0.0016;
-    const STABILITY_FULL_HEIGHT: f32 = 0.9;
+    const ASSIST_ANGULAR: f64 = 16.5;
+    const ASSIST_LINEAR: f64 = 3.3;
+    const ASSIST_INERTIA: f64 = 10.0;
+    const COHESION_PULL: f64 = 78.0;
+    const COHESION_GRIP: f64 = 21.0;
+    const COHESION_DEADZONE: f64 = 0.0016;
+    const STABILITY_FULL_HEIGHT: f64 = 0.9;
 
     const PASTURE_MATERIAL: Physics2DMaterial = Physics2DMaterial {
         density: 0.0,
@@ -76,8 +76,8 @@ mod flight {
 
     #[derive(Clone, Copy)]
     struct StackDamping {
-        angular: f32,
-        linear: f32,
+        angular: f64,
+        linear: f64,
     }
 
     /// Rust keeps Flight's caller-owned collision registry and the TS side tables beside the world.
@@ -96,7 +96,7 @@ mod flight {
         physics.config.velocity_iterations = 18;
         physics.config.position_iterations = 9;
         physics.config.time_to_sleep = 0.3;
-        physics.config.sleep_linear_threshold = 0.01 * METERS_PER_WORLD_UNIT as f32;
+        physics.config.sleep_linear_threshold = 0.01 * METERS_PER_WORLD_UNIT;
         physics.config.penetration_slop = 0.009;
         physics.config.position_correction = 0.28;
         physics.config.restitution_threshold = 2.5;
@@ -105,9 +105,9 @@ mod flight {
             let pasture = create_body(Physics2DBodyType::Static, 0.0, PASTURE_TOP_Y - 0.02, 0.0);
             pasture.write().unwrap().colliders.push(create_collider(
                 CollisionShape2D::Aabb(CollisionAabb2D {
-                    min_x: PASTURE_MIN_X as f32,
+                    min_x: PASTURE_MIN_X,
                     min_y: -0.02,
-                    max_x: PASTURE_MAX_X as f32,
+                    max_x: PASTURE_MAX_X,
                     max_y: 0.02,
                 }),
                 PASTURE_MATERIAL,
@@ -251,7 +251,7 @@ mod flight {
 
     pub fn is_stack_body_within_pasture(registry: &StackBodyRegistry, body: &RigidBody2D) -> bool {
         let reach = get_stack_body_half_width(registry, body);
-        f64::from(body.x) >= PASTURE_MIN_X - reach && f64::from(body.x) <= PASTURE_MAX_X + reach
+        body.x >= PASTURE_MIN_X - reach && body.x <= PASTURE_MAX_X + reach
     }
 
     pub fn get_supported_stack_height(
@@ -275,9 +275,8 @@ mod flight {
             if !on_stack || !is_stack_body_on_stack(&world.body_registry, &body, ground) {
                 continue;
             }
-            height = height.max(
-                f64::from(body.y) + get_stack_body_vertical_extent(&world.body_registry, &body),
-            );
+            height =
+                height.max(body.y + get_stack_body_vertical_extent(&world.body_registry, &body));
         }
         height
     }
@@ -293,9 +292,8 @@ mod flight {
             if !body.sleeping || !is_stack_body_on_stack(&world.body_registry, &body, ground) {
                 continue;
             }
-            height = height.max(
-                f64::from(body.y) + get_stack_body_vertical_extent(&world.body_registry, &body),
-            );
+            height =
+                height.max(body.y + get_stack_body_vertical_extent(&world.body_registry, &body));
         }
         height
     }
@@ -312,9 +310,9 @@ mod flight {
         {
             let mut body = body.write().unwrap();
             body.body_type = body_type;
-            body.x = x as f32;
-            body.y = y as f32;
-            body.angle = angle as f32;
+            body.x = x;
+            body.y = y;
+            body.angle = angle;
         }
         body
     }
@@ -433,9 +431,8 @@ mod flight {
                 })
             .clamp(0.0, SETTLE_DELAY + SETTLE_RAMP);
             set_stack_body_quiet(&mut world.body_registry, &body, quiet);
-            let settled = ((quiet - SETTLE_DELAY) / SETTLE_RAMP).clamp(0.0, 1.0) as f32;
-            let carried =
-                ((body.y - PASTURE_TOP_Y as f32) / STABILITY_FULL_HEIGHT).clamp(0.0, 1.0) * 0.75;
+            let settled = ((quiet - SETTLE_DELAY) / SETTLE_RAMP).clamp(0.0, 1.0);
+            let carried = ((body.y - PASTURE_TOP_Y) / STABILITY_FULL_HEIGHT).clamp(0.0, 1.0) * 0.75;
             let assist = settled.max(carried);
             body.linear_damping = base.linear + assist * ASSIST_LINEAR;
             body.angular_damping = base.angular + assist * ASSIST_ANGULAR;
@@ -447,7 +444,7 @@ mod flight {
     fn apply_cohesion(
         registry: &mut StackBodyRegistry,
         body: &mut RigidBody2D,
-        assist: f32,
+        assist: f64,
         still: bool,
     ) {
         if assist <= 0.0 || !still {
@@ -462,11 +459,11 @@ mod flight {
         if drift.abs() < COHESION_DEADZONE {
             return;
         }
-        body.velocity_x += drift * COHESION_PULL * assist * PHYSICS_STEP as f32;
-        body.velocity_x -= body.velocity_x * COHESION_GRIP * assist * PHYSICS_STEP as f32;
+        body.velocity_x += drift * COHESION_PULL * assist * PHYSICS_STEP;
+        body.velocity_x -= body.velocity_x * COHESION_GRIP * assist * PHYSICS_STEP;
     }
 
-    fn apply_assist_inertia(registry: &mut StackBodyRegistry, body: &mut RigidBody2D, assist: f32) {
+    fn apply_assist_inertia(registry: &mut StackBodyRegistry, body: &mut RigidBody2D, assist: f64) {
         let solved = get_stack_body_inertia(registry, body).unwrap_or(body.inertia);
         set_stack_body_inertia(registry, body, solved);
         if solved <= 0.0 {
@@ -483,7 +480,7 @@ mod flight {
         ground: Option<&GroundProfile>,
     ) -> f64 {
         let half_height = get_stack_object_profile(get_stack_body_kind(registry, body)).half_height;
-        let ground_drop = (PASTURE_TOP_Y - get_ground_y(ground, f64::from(body.x))).max(0.0);
+        let ground_drop = (PASTURE_TOP_Y - get_ground_y(ground, body.x)).max(0.0);
         -half_height - ground_drop
     }
 
@@ -493,7 +490,7 @@ mod flight {
         ground: Option<&GroundProfile>,
     ) -> bool {
         is_stack_body_within_pasture(registry, body)
-            && f64::from(body.y) >= get_fallen_below_floor_y(registry, body, ground)
+            && body.y >= get_fallen_below_floor_y(registry, body, ground)
             && body.velocity_y.abs() <= 1.2
     }
 }

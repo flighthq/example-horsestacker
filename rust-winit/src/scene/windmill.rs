@@ -10,9 +10,9 @@ use crate::reduced_motion::prefers_reduced_motion;
 
 pub struct Windmill {
     sails: Ref<Mesh>,
-    hub_y: f32,
-    hub_z: f32,
-    angle: f32,
+    hub_y: f64,
+    hub_z: f64,
+    angle: f64,
 }
 
 pub fn create_windmill(farm: &Scene3D) -> Result<Windmill, String> {
@@ -61,16 +61,16 @@ pub fn create_windmill(farm: &Scene3D) -> Result<Windmill, String> {
 
 impl Windmill {
     /// Advances the sails and returns true when they moved.
-    pub fn update(&mut self, delta_time: f32) -> bool {
+    pub fn update(&mut self, delta_time: f64) -> bool {
         self.turn(delta_time)
     }
 
-    fn turn(&mut self, delta_time: f32) -> bool {
+    fn turn(&mut self, delta_time: f64) -> bool {
         if prefers_reduced_motion() {
             return false;
         }
         self.angle =
-            (self.angle + WINDMILL_RADIANS_PER_SECOND as f32 * delta_time) % std::f32::consts::TAU;
+            (self.angle + WINDMILL_RADIANS_PER_SECOND * delta_time) % std::f64::consts::TAU;
         let sin = self.angle.sin();
         let cos = self.angle.cos();
         {

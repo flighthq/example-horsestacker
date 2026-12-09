@@ -5,9 +5,9 @@ use std::sync::{Arc, RwLock};
 use flight_sdk::{
     DisplayObject, GlRenderState, Node2D, NodeRef, Ref, RichText, Shape, TextFormat,
     TextFormatAlign, TextLabel, add_node_child, create_display_object, create_rich_text,
-    create_shape, ease_out_back, ease_out_cubic, invalidate_node_appearance,
-    set_rich_text_default_text_format, set_rich_text_multiline, set_rich_text_string,
-    set_rich_text_width, set_rich_text_word_wrap, set_text_label_width,
+    create_shape, invalidate_node_appearance, set_rich_text_default_text_format,
+    set_rich_text_multiline, set_rich_text_string, set_rich_text_width, set_rich_text_word_wrap,
+    set_text_label_width,
 };
 
 use crate::game::GameMode;
@@ -39,11 +39,11 @@ pub enum UiButtonId {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct UiButton {
-    pub height: f32,
+    pub height: f64,
     pub id: UiButtonId,
-    pub width: f32,
-    pub x: f32,
-    pub y: f32,
+    pub width: f64,
+    pub x: f64,
+    pub y: f64,
 }
 
 #[derive(Clone, Debug)]
@@ -61,27 +61,27 @@ pub struct UiModel {
     pub is_record: bool,
     pub now: f64,
     pub pointer_down: bool,
-    pub pointer_x: f32,
-    pub pointer_y: f32,
+    pub pointer_x: f64,
+    pub pointer_y: f64,
     pub screen: UiScreen,
     pub seconds_left: f64,
     pub time_up_progress: f64,
 }
 
-const SCREEN_GUTTER: f32 = 20.0;
-const TITLE_MAX_SIZE: f32 = 96.0;
-const TITLE_MIN_SIZE: f32 = 30.0;
-const TIME_UP_MAX_SIZE: f32 = 112.0;
-const TIME_UP_MIN_SIZE: f32 = 34.0;
-const TITLE_PIVOT_RATIO: f32 = 60.0 / 96.0;
-const MODE_PILL_WIDTH: f32 = 216.0;
-const STEADY_PILL_HEIGHT: f32 = 62.0;
+const SCREEN_GUTTER: f64 = 20.0;
+const TITLE_MAX_SIZE: f64 = 96.0;
+const TITLE_MIN_SIZE: f64 = 30.0;
+const TIME_UP_MAX_SIZE: f64 = 112.0;
+const TIME_UP_MIN_SIZE: f64 = 34.0;
+const TITLE_PIVOT_RATIO: f64 = 60.0 / 96.0;
+const MODE_PILL_WIDTH: f64 = 216.0;
+const STEADY_PILL_HEIGHT: f64 = 62.0;
 const SHOW_NEXT_PREVIEW: bool = false;
 const HANDS_PER_EMOJI_COLUMN: usize = 7;
 const HANDS_PER_EMOJI: i64 = 2;
 const TALLY_CAPACITY: usize = 126;
 
-fn time_up_scale(t: f32) -> f32 {
+fn time_up_scale(t: f64) -> f64 {
     if t <= 0.55 {
         1.18 + (0.97 - 1.18) * ease_out_cubic(t / 0.55)
     } else {
@@ -89,7 +89,7 @@ fn time_up_scale(t: f32) -> f32 {
     }
 }
 
-fn slam_curve(t: f32) -> f32 {
+fn slam_curve(t: f64) -> f64 {
     if t <= 0.68 {
         0.58 + (1.16 - 0.58) * ease_out_cubic(t / 0.68)
     } else {
@@ -97,7 +97,7 @@ fn slam_curve(t: f32) -> f32 {
     }
 }
 
-fn slam_scale(t: f32) -> f32 {
+fn slam_scale(t: f64) -> f64 {
     if t <= 0.0 { 1.0 } else { slam_curve(t) }
 }
 
@@ -146,17 +146,17 @@ pub struct GameUi2D {
     mute_pill: Ref<Shape>,
     mute_icon: Ref<Shape>,
     pub buttons: Vec<UiButton>,
-    width: f32,
-    height: f32,
+    width: f64,
+    height: f64,
     screen_shown_at: f64,
     last_screen: Option<UiScreen>,
     pointer_down: bool,
-    pointer_x: f32,
-    pointer_y: f32,
+    pointer_x: f64,
+    pointer_y: f64,
     hovering_anything: bool,
 }
 
-pub fn create_game_ui_2d(screen_state: &GlRenderState, pixel_ratio: f32) -> GameUi2D {
+pub fn create_game_ui_2d(screen_state: &GlRenderState, pixel_ratio: f64) -> GameUi2D {
     let renderer = create_ui_renderer(screen_state, pixel_ratio);
     let root = create_display_object();
     let title_text = label("Horse Stacker", TITLE_MAX_SIZE, GOLD, SERIF, true);
@@ -325,7 +325,7 @@ pub fn create_game_ui_2d(screen_state: &GlRenderState, pixel_ratio: f32) -> Game
 }
 
 impl GameUi2D {
-    pub fn resize(&mut self, width: f32, height: f32, pixel_ratio: f32) -> Result<(), String> {
+    pub fn resize(&mut self, width: f64, height: f64, pixel_ratio: f64) -> Result<(), String> {
         self.width = width.round().max(1.0);
         self.height = height.round().max(1.0);
         self.renderer.resize(self.width, self.height, pixel_ratio)
@@ -346,7 +346,7 @@ impl GameUi2D {
             self.last_screen = Some(model.screen);
             self.screen_shown_at = model.now;
         }
-        let intro = saturate(((model.now - self.screen_shown_at) / 380.0) as f32);
+        let intro = saturate((model.now - self.screen_shown_at) / 380.0);
         let pop = ease_out_back(intro);
         self.buttons.clear();
         let on_title = model.screen == UiScreen::Title;
@@ -480,8 +480,8 @@ impl GameUi2D {
         }
     }
 
-    fn layout_title(&mut self, model: &UiModel, intro: f32, pop: f32) {
-        let breathe = (model.now * 0.0016).sin() as f32 * 4.0;
+    fn layout_title(&mut self, model: &UiModel, intro: f64, pop: f64) {
+        let breathe = (model.now * 0.0016).sin() * 4.0;
         set_text_label_width(&self.title_text, self.width);
         let title_size = fit_label_to_width(
             &self.title_text,
@@ -490,7 +490,7 @@ impl GameUi2D {
             (self.width - SCREEN_GUTTER * 2.0) / 1.02,
         );
         mutate_node(&self.title_text, |node| {
-            node.alpha = intro;
+            node.alpha = intro as f32;
             node.scale_x = 0.86 + 0.14 * pop;
             node.scale_y = node.scale_x;
             node.pivot_x = self.width / 2.0;
@@ -504,7 +504,7 @@ impl GameUi2D {
                 + (1.0 - pop) * 26.0
                 + breathe,
         );
-        let nudge = (model.now * 0.0016 + 1.1).sin() as f32 * 2.0;
+        let nudge = (model.now * 0.0016 + 1.1).sin() * 2.0;
         let menu_width = MODE_PILL_WIDTH.min(self.width - SCREEN_GUTTER * 2.0);
         let menu_x = self.width / 2.0 - menu_width / 2.0;
         let menu_y = self.height * 0.5 + 24.0 + (1.0 - intro) * 20.0 + nudge;
@@ -525,7 +525,7 @@ impl GameUi2D {
             intro,
         );
         set_text_label_width(&self.time_blurb, blurb_width);
-        mutate_node(&self.time_blurb, |node| node.alpha = intro * 0.72);
+        mutate_node(&self.time_blurb, |node| node.alpha = (intro * 0.72) as f32);
         place(&self.time_blurb, blurb_x, menu_y + 48.0);
         self.hovering_anything |= pill(
             pointer,
@@ -541,21 +541,23 @@ impl GameUi2D {
             intro,
         );
         set_text_label_width(&self.steady_blurb, blurb_width);
-        mutate_node(&self.steady_blurb, |node| node.alpha = intro * 0.72);
+        mutate_node(&self.steady_blurb, |node| {
+            node.alpha = (intro * 0.72) as f32
+        });
         place(&self.steady_blurb, blurb_x, menu_y + 130.0);
     }
 
     fn layout_time_up(&mut self, model: &UiModel) {
-        let progress = model.time_up_progress.clamp(0.0, 1.0) as f32;
+        let progress = model.time_up_progress.clamp(0.0, 1.0);
         let scale = time_up_scale(progress);
         fill(
             &self.time_up_scrim,
             0x7e311fff,
-            0.88 * (progress * 3.0).min(1.0) as f64,
+            0.88 * (progress * 3.0).min(1.0),
             0.0,
             0.0,
-            self.width as f64,
-            self.height as f64,
+            self.width,
+            self.height,
             0.0,
         );
         place(&self.time_up_scrim, 0.0, 0.0);
@@ -569,7 +571,7 @@ impl GameUi2D {
         mutate_node(&self.time_up_text, |node| {
             node.scale_x = scale;
             node.scale_y = scale;
-            node.alpha = (progress * 2.4).min(1.0);
+            node.alpha = (progress * 2.4).min(1.0) as f32;
             node.pivot_x = self.width / 2.0;
             node.pivot_y = size * TITLE_PIVOT_RATIO;
             node.rotation = -0.052;
@@ -583,7 +585,7 @@ impl GameUi2D {
             .max(0)
             .min(TALLY_CAPACITY as i64) as usize;
         let columns = 1usize.max(shown.div_ceil(HANDS_PER_EMOJI_COLUMN));
-        let start_x = self.width / 2.0 - columns as f32 * 19.0 / 2.0;
+        let start_x = self.width / 2.0 - columns as f64 * 19.0 / 2.0;
         for (index, horse) in self.tally_horses.iter().enumerate() {
             if index >= shown {
                 show(horse, false);
@@ -595,7 +597,7 @@ impl GameUi2D {
             }
             let column = index / HANDS_PER_EMOJI_COLUMN;
             let row = index % HANDS_PER_EMOJI_COLUMN;
-            let age = ((model.now - self.horse_appeared_at[index]) / 340.0).clamp(0.0, 1.0) as f32;
+            let age = ((model.now - self.horse_appeared_at[index]) / 340.0).clamp(0.0, 1.0);
             let pop = if age < 0.7 {
                 0.2 + 0.98 * ease_out_cubic(age / 0.7)
             } else {
@@ -606,15 +608,15 @@ impl GameUi2D {
             mutate_node(horse, |node| {
                 node.scale_x = pop;
                 node.scale_y = pop;
-                node.alpha = (age * 3.0).min(1.0);
+                node.alpha = (age * 3.0).min(1.0) as f32;
             });
             place(
                 horse,
-                start_x + column as f32 * 19.0,
-                rule_y - (row + 1) as f32 * 17.0 - 4.0 + (1.0 - age) * 18.0,
+                start_x + column as f64 * 19.0,
+                rule_y - (row + 1) as f64 * 17.0 - 4.0 + (1.0 - age) * 18.0,
             );
         }
-        let settle = saturate(((model.count_progress - 0.86) / 0.14) as f32);
+        let settle = saturate((model.count_progress - 0.86) / 0.14);
         let slam = slam_scale(settle);
         set_text_label_width(&self.result_height, self.width);
         set_text(&self.result_height, &model.height_text);
@@ -631,16 +633,16 @@ impl GameUi2D {
         let badge_y = rule_y + 98.0;
         let badge_showing = show_record && model.is_record;
         if badge_showing {
-            let swagger = (model.now * 0.005).sin() as f32;
+            let swagger = (model.now * 0.005).sin();
             fill(
                 &self.record_pill,
                 GOLD,
-                (0.9 + swagger * 0.1) as f64,
+                0.9 + swagger * 0.1,
                 0.0,
                 0.0,
-                badge_width as f64,
-                badge_height as f64,
-                (badge_height / 2.0) as f64,
+                badge_width,
+                badge_height,
+                badge_height / 2.0,
             );
             place(&self.record_pill, 0.0, 0.0);
             set_text_label_width(&self.record_text, badge_width);
@@ -651,7 +653,7 @@ impl GameUi2D {
                 node.scale_y = arrive;
                 node.pivot_x = badge_width / 2.0;
                 node.pivot_y = badge_height / 2.0;
-                node.alpha = saturate(settle * 2.2);
+                node.alpha = saturate(settle * 2.2) as f32;
             });
             place(
                 &self.record_badge,
@@ -662,7 +664,9 @@ impl GameUi2D {
         if show_record && !model.best_text.is_empty() {
             set_text_label_width(&self.best_label, self.width);
             set_text(&self.best_label, &model.best_text);
-            mutate_node(&self.best_label, |node| node.alpha = saturate(settle * 1.6));
+            mutate_node(&self.best_label, |node| {
+                node.alpha = saturate(settle * 1.6) as f32
+            });
             place(
                 &self.best_label,
                 0.0,
@@ -672,7 +676,7 @@ impl GameUi2D {
         let buttons_y = rule_y
             + if badge_showing { 160.0 } else { 150.0 }
             + (1.0 - ease_out_back(settle)) * 16.0;
-        let again_width = 192.0f32.min((self.width - SCREEN_GUTTER * 2.0 - 108.0).max(120.0));
+        let again_width = 192.0f64.min((self.width - SCREEN_GUTTER * 2.0 - 108.0).max(120.0));
         let menu_width = 96.0;
         let pair_x = self.width / 2.0 - (again_width + 8.0 + menu_width) / 2.0;
         let pointer = self.pointer();
@@ -704,21 +708,21 @@ impl GameUi2D {
         );
     }
 
-    fn layout_timed_hud(&mut self, model: &UiModel, pop: f32) {
+    fn layout_timed_hud(&mut self, model: &UiModel, pop: f64) {
         let width = 104.0;
         let x = self.width - width - 24.0;
         let drop = (1.0 - pop) * 40.0;
-        let urgent = saturate(((10.0 - model.seconds_left) / 4.0) as f32);
+        let urgent = saturate((10.0 - model.seconds_left) / 4.0);
         let fraction = model.seconds_left - model.seconds_left.floor();
-        let kick = (1.0 - (1.0 - fraction) * 7.0).max(0.0) as f32;
-        let shake = urgent * (model.now * 0.045).sin() as f32 * 2.5;
+        let kick = (1.0 - (1.0 - fraction) * 7.0).max(0.0);
+        let shake = urgent * (model.now * 0.045).sin() * 2.5;
         fill(
             &self.timer_pill,
             if urgent > 0.0 { 0x8c3a24ff } else { 0x1f2d1dff },
-            (0.72 + urgent * 0.14) as f64,
+            0.72 + urgent * 0.14,
             0.0,
             0.0,
-            width as f64,
+            width,
             62.0,
             18.0,
         );
@@ -740,7 +744,7 @@ impl GameUi2D {
         );
     }
 
-    fn layout_steady_hud(&mut self, model: &UiModel, pop: f32) {
+    fn layout_steady_hud(&mut self, model: &UiModel, pop: f64) {
         let width = 104.0;
         let x = self.width - width - 24.0;
         let drop = (1.0 - pop) * 40.0;
@@ -750,8 +754,8 @@ impl GameUi2D {
             0.72,
             0.0,
             0.0,
-            width as f64,
-            STEADY_PILL_HEIGHT as f64,
+            width,
+            STEADY_PILL_HEIGHT,
             18.0,
         );
         place(&self.height_pill, x, 18.0 - drop);
@@ -776,7 +780,7 @@ impl GameUi2D {
         );
     }
 
-    fn layout_next(&mut self, model: &UiModel, pop: f32, steady_playing: bool) {
+    fn layout_next(&mut self, model: &UiModel, pop: f64, steady_playing: bool) {
         let width = 62.0;
         let x = self.width - 24.0 - width;
         let drop = (1.0 - pop) * 40.0;
@@ -793,7 +797,7 @@ impl GameUi2D {
             0.62,
             0.0,
             0.0,
-            width as f64,
+            width,
             42.0,
             14.0,
         );
@@ -812,14 +816,14 @@ impl GameUi2D {
         if !showing {
             return;
         }
-        let width = 420.0f32.min(self.width - 48.0);
+        let width = 420.0f64.min(self.width - 48.0);
         fill(
             &self.credits_body,
             0x182217ff,
             0.9,
             0.0,
             0.0,
-            width as f64,
+            width,
             82.0,
             16.0,
         );
@@ -838,11 +842,11 @@ impl GameUi2D {
 #[derive(Clone, Copy)]
 struct PointerState {
     down: bool,
-    x: f32,
-    y: f32,
+    x: f64,
+    y: f64,
 }
 
-fn hovering(pointer: PointerState, x: f32, y: f32, width: f32, height: f32) -> bool {
+fn hovering(pointer: PointerState, x: f64, y: f64, width: f64, height: f64) -> bool {
     pointer.x >= x && pointer.x <= x + width && pointer.y >= y && pointer.y <= y + height
 }
 
@@ -853,12 +857,12 @@ fn pill(
     shape: &Ref<Shape>,
     text: &Ref<TextLabel>,
     id: UiButtonId,
-    x: f32,
-    y: f32,
-    width: f32,
-    height: f32,
+    x: f64,
+    y: f64,
+    width: f64,
+    height: f64,
     colour: u32,
-    alpha: f32,
+    alpha: f64,
 ) -> bool {
     let hovered = hovering(pointer, x, y, width, height);
     let pressed = hovered && pointer.down;
@@ -873,12 +877,12 @@ fn pill(
     fill(
         shape,
         colour,
-        (alpha + if hovered { 0.14 } else { 0.0 }).min(1.0) as f64,
-        -grow as f64,
-        -grow as f64,
-        (width + grow * 2.0) as f64,
-        (height + grow * 2.0) as f64,
-        ((height + grow * 2.0) / 2.0) as f64,
+        (alpha + if hovered { 0.14 } else { 0.0 }).min(1.0),
+        -grow,
+        -grow,
+        width + grow * 2.0,
+        height + grow * 2.0,
+        (height + grow * 2.0) / 2.0,
     );
     place(shape, x, y + sink);
     set_text_label_width(text, width);
@@ -890,7 +894,7 @@ fn pill(
         .read()
         .unwrap()
         .size
-        .unwrap_or(12.0);
+        .map_or(12.0, f64::from);
     place(text, x, y + sink + (height - size * 1.35) / 2.0);
     buttons.push(UiButton {
         height,
@@ -909,11 +913,11 @@ fn icon_pill(
     shape: &Ref<Shape>,
     icon: &Ref<Shape>,
     id: UiButtonId,
-    x: f32,
-    y: f32,
-    size: f32,
+    x: f64,
+    y: f64,
+    size: f64,
     colour: u32,
-    alpha: f32,
+    alpha: f64,
     draw: impl Fn(&Ref<Shape>, u32, f64),
 ) -> bool {
     let hovered = hovering(pointer, x, y, size, size);
@@ -929,12 +933,12 @@ fn icon_pill(
     fill(
         shape,
         colour,
-        (alpha + if hovered { 0.14 } else { 0.0 }).min(1.0) as f64,
-        -grow as f64,
-        -grow as f64,
-        (size + grow * 2.0) as f64,
-        (size + grow * 2.0) as f64,
-        ((size + grow * 2.0) / 2.0) as f64,
+        (alpha + if hovered { 0.14 } else { 0.0 }).min(1.0),
+        -grow,
+        -grow,
+        size + grow * 2.0,
+        size + grow * 2.0,
+        (size + grow * 2.0) / 2.0,
     );
     place(shape, x, y + sink);
     draw(icon, INK, 1.0);
@@ -968,6 +972,15 @@ fn add_child<P: Node2D + 'static, C: Node2D + 'static>(parent: &Ref<P>, child: &
     add_node_child(&parent, &child);
 }
 
-fn saturate(value: f32) -> f32 {
+// Flight's easing curves are f32; the layout around them is f64 like the nodes it positions.
+fn ease_out_back(t: f64) -> f64 {
+    f64::from(flight_sdk::ease_out_back(t as f32))
+}
+
+fn ease_out_cubic(t: f64) -> f64 {
+    f64::from(flight_sdk::ease_out_cubic(t as f32))
+}
+
+fn saturate(value: f64) -> f64 {
     value.clamp(0.0, 1.0)
 }

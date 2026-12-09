@@ -17,7 +17,7 @@ use glow::HasContext;
 
 use super::SceneGraph;
 
-const BACKDROP_BLUR_MAX: f32 = 13.0;
+const BACKDROP_BLUR_MAX: f64 = 13.0;
 
 pub struct SceneRenderer {
     pub render_state: GlRenderState,
@@ -91,7 +91,7 @@ pub fn create_scene_renderer(
 }
 
 impl SceneRenderer {
-    pub fn draw_scene(&mut self, scene_graph: &SceneGraph, backdrop_focus: f32) {
+    pub fn draw_scene(&mut self, scene_graph: &SceneGraph, backdrop_focus: f64) {
         let preview_parent = get_node_parent(&scene_graph.preview_layer);
         let sky_node = scene_graph.sky_dome.clone();
         let sky_node: flight_sdk::NodeRef = sky_node;
@@ -157,20 +157,20 @@ impl SceneRenderer {
         .unwrap_or_else(|error| flight_sdk::throw_error(&error));
     }
 
-    fn get_backdrop_effects(&mut self, focus: f32) -> Vec<EffectOperation> {
+    fn get_backdrop_effects(&mut self, focus: f64) -> Vec<EffectOperation> {
         if focus <= 0.002 {
             return Vec::new();
         }
         let quantized = (focus.clamp(0.0, 1.0) * 60.0).round() as i32;
         if quantized != self.backdrop_effects_at {
             self.backdrop_effects_at = quantized;
-            let amount = quantized as f32 / 60.0;
+            let amount = quantized as f64 / 60.0;
             {
                 let mut effect = self.backdrop_blur_effect.write().unwrap();
                 effect.blur_x = Some(BACKDROP_BLUR_MAX * amount);
                 effect.blur_y = Some(BACKDROP_BLUR_MAX * amount);
             }
-            self.backdrop_vignette_effect.write().unwrap().intensity = Some(0.7 * amount);
+            self.backdrop_vignette_effect.write().unwrap().intensity = Some(0.7 * amount as f32);
         }
         let blur: EffectRef = self.backdrop_blur_effect.clone();
         let vignette: EffectRef = self.backdrop_vignette_effect.clone();
@@ -198,7 +198,7 @@ impl SceneRenderer {
         if target.axes.width == width && target.axes.height == height {
             return Ok(false);
         }
-        resize_gl_texture_render_target(&self.render_state, target, width as f32, height as f32)?;
+        resize_gl_texture_render_target(&self.render_state, target, width as f64, height as f64)?;
         Ok(true)
     }
 }

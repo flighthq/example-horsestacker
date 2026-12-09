@@ -12,6 +12,8 @@ flight-physics = ["dep:flight-sdk"]
 native = [
   "flight-physics",
   "flight-sdk/gl",
+  "dep:flight-host-audio-codecs",
+  "dep:flight-host-cpal",
   "dep:ab_glyph",
   "dep:glow",
   "dep:glutin",
@@ -26,9 +28,13 @@ path = "src/main.rs"
 required-features = ["native"]
 
 [dependencies]
-# The published SDK, pinned exactly so the showcase matches a release.
+# Native audio (flight-host-cpal, flight-host-audio-codecs) is not published yet, so every Flight
+# crate is pinned to one develop revision; mixing it with crates.io releases would split the types.
+# Return to `version = "=..."` once a release that includes them is on crates.io.
 ab_glyph = { version = "=0.2.32", optional = true }
-flight-sdk = { version = "=0.6.0", default-features = false, optional = true }
+flight-host-audio-codecs = { git = "https://github.com/flighthq/flight.git", rev = "4b6f691af0f46589afee5903a307993d08ecec3c", default-features = false, features = ["mp3"], optional = true }
+flight-host-cpal = { git = "https://github.com/flighthq/flight.git", rev = "4b6f691af0f46589afee5903a307993d08ecec3c", optional = true }
+flight-sdk = { git = "https://github.com/flighthq/flight.git", rev = "4b6f691af0f46589afee5903a307993d08ecec3c", default-features = false, optional = true }
 glow = { version = "=0.18.0", optional = true }
 glutin = { version = "=0.32.3", optional = true }
 glutin-winit = { version = "=0.5.0", optional = true }

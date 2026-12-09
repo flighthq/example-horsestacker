@@ -12,10 +12,11 @@ use std::sync::{Arc, Mutex, RwLock, Weak};
 use ab_glyph::{Font, FontArc, PxScale, ScaleFont, point};
 use flight_sdk::image::contract::register_host_image_dimension_resolver;
 use flight_sdk::{
-    Canvas2DContext, CanvasRenderingContext2D, CanvasSurface, CanvasTextMetrics,
-    GlImageSourceToken, HostCanvasCapability, HostImageCapability, HostImageDimensions,
-    HostImageSource, ImageResolverState, ImageResource, ProviderRef, Ref, SurfaceRef,
-    allocate_surface, create_image_resolver_state, create_image_resource, get_entity_id,
+    Canvas2DContext, Canvas2DGradient, CanvasGradient, CanvasPattern, CanvasRenderingContext2D,
+    CanvasSurface, CanvasTextMetrics, CanvasTransform, GlImageSourceToken, HostCanvasCapability,
+    HostImageCapability, HostImageDimensions, HostImageSource, ImageResolverState, ImageResource,
+    ProviderRef, Ref, SurfaceRef, allocate_surface, create_image_resolver_state,
+    create_image_resource, get_entity_id,
 };
 
 #[derive(Clone)]
@@ -236,7 +237,8 @@ impl Canvas2DContext for NativeCanvas2D {
         self.state.lock().unwrap().path.clear();
     }
 
-    fn clear_rect(&self, x: f32, y: f32, width: f32, height: f32) {
+    fn clear_rect(&self, x: f64, y: f64, width: f64, height: f64) {
+        let (x, y, width, height) = (x as f32, y as f32, width as f32, height as f32);
         self.mutate_pixels(|state, canvas_width, canvas_height, _| {
             let rect = transformed_rect(state.transform, x, y, width, height);
             for_each_pixel(rect, state.clip, canvas_width, canvas_height, |index| {
@@ -245,7 +247,7 @@ impl Canvas2DContext for NativeCanvas2D {
         });
     }
 
-    fn clip(&self) {
+    fn clip(&self, _fill_rule: &str) {
         let mut state = self.state.lock().unwrap();
         let rectangle = state.path.iter().rev().find_map(|command| match command {
             PathCommand::Rectangle(x, y, width, height) => {
@@ -261,7 +263,8 @@ impl Canvas2DContext for NativeCanvas2D {
         }
     }
 
-    fn fill_rect(&self, x: f32, y: f32, width: f32, height: f32) {
+    fn fill_rect(&self, x: f64, y: f64, width: f64, height: f64) {
+        let (x, y, width, height) = (x as f32, y as f32, width as f32, height as f32);
         self.mutate_pixels(|state, canvas_width, canvas_height, _| {
             let rectangle = transformed_rect(state.transform, x, y, width, height);
             let color = state.fill;
@@ -276,14 +279,16 @@ impl Canvas2DContext for NativeCanvas2D {
         });
     }
 
-    fn fill_text(&self, text: &str, x: f32, y: f32) {
+    fn fill_text(&self, text: &str, x: f64, y: f64) {
+        let (x, y) = (x as f32, y as f32);
         self.mutate_pixels(|state, width, height, fonts| {
             let spec = state.font;
             draw_text(fonts.select(spec), state, width, height, text, x, y);
         });
     }
 
-    fn line_to(&self, x: f32, y: f32) {
+    fn line_to(&self, x: f64, y: f64) {
+        let (x, y) = (x as f32, y as f32);
         self.state
             .lock()
             .unwrap()
@@ -295,10 +300,12 @@ impl Canvas2DContext for NativeCanvas2D {
         let state = self.state.lock().unwrap();
         CanvasTextMetrics {
             width: self.logical_text_width(text, state.font),
+            ..CanvasTextMetrics::default()
         }
     }
 
-    fn move_to(&self, x: f32, y: f32) {
+    fn move_to(&self, x: f64, y: f64) {
+        let (x, y) = (x as f32, y as f32);
         self.state
             .lock()
             .unwrap()
@@ -306,7 +313,8 @@ impl Canvas2DContext for NativeCanvas2D {
             .push(PathCommand::Move(x, y));
     }
 
-    fn rect(&self, x: f32, y: f32, width: f32, height: f32) {
+    fn rect(&self, x: f64, y: f64, width: f64, height: f64) {
+        let (x, y, width, height) = (x as f32, y as f32, width as f32, height as f32);
         self.state
             .lock()
             .unwrap()
@@ -341,8 +349,8 @@ impl Canvas2DContext for NativeCanvas2D {
         self.state.lock().unwrap().global_alpha = alpha.clamp(0.0, 1.0);
     }
 
-    fn set_line_width(&self, width: f32) {
-        self.state.lock().unwrap().line_width = width.max(0.0);
+    fn set_line_width(&self, width: f64) {
+        self.state.lock().unwrap().line_width = (width as f32).max(0.0);
     }
 
     fn set_stroke_style(&self, style: &str) {
@@ -361,8 +369,9 @@ impl Canvas2DContext for NativeCanvas2D {
 
     fn set_text_baseline(&self, _baseline: &str) {}
 
-    fn set_transform(&self, a: f32, b: f32, c: f32, d: f32, e: f32, f: f32) {
-        self.state.lock().unwrap().transform = [a, b, c, d, e, f];
+    fn set_transform(&self, a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) {
+        self.state.lock().unwrap().transform =
+            [a as f32, b as f32, c as f32, d as f32, e as f32, f as f32];
     }
 
     fn stroke(&self) {
@@ -386,10 +395,110 @@ impl Canvas2DContext for NativeCanvas2D {
         });
     }
 
-    fn stroke_rect(&self, x: f32, y: f32, width: f32, height: f32) {
+    fn stroke_rect(&self, x: f64, y: f64, width: f64, height: f64) {
+        let (x, y, width, height) = (x as f32, y as f32, width as f32, height as f32);
         self.mutate_pixels(|state, canvas_width, canvas_height, _| {
             stroke_rectangle(state, canvas_width, canvas_height, x, y, width, height);
         });
+    }
+
+    // The game's UI draws only rectangles, lines and text. The rest of the Canvas 2D surface is
+    // accepted and ignored so Flight can hold this context like any other.
+    fn arc(&self, _: f64, _: f64, _: f64, _: f64, _: f64, _: bool) {}
+    fn bezier_curve_to(&self, _: f64, _: f64, _: f64, _: f64, _: f64, _: f64) {}
+    fn close_path(&self) {}
+    fn create_linear_gradient(&self, _: f64, _: f64, _: f64, _: f64) -> CanvasGradient {
+        self.inert_gradient()
+    }
+    fn create_pattern(&self, _: &HostImageSource, _: &str) -> Option<CanvasPattern> {
+        None
+    }
+    fn create_radial_gradient(
+        &self,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+    ) -> CanvasGradient {
+        self.inert_gradient()
+    }
+    fn draw_image(&self, _: &HostImageSource, _: f64, _: f64) {}
+    fn draw_image_region(
+        &self,
+        _: &HostImageSource,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+        _: f64,
+    ) {
+    }
+    fn ellipse(&self, _: f64, _: f64, _: f64, _: f64, _: f64, _: f64, _: f64, _: bool) {}
+    fn fill(&self, _: &str) {}
+    fn get_canvas_height(&self) -> u32 {
+        self.height
+    }
+    fn get_canvas_width(&self) -> u32 {
+        self.width
+    }
+    fn get_image_data(&self, _: &mut Vec<u8>, _: i32, _: i32, _: u32, _: u32) -> bool {
+        false
+    }
+    fn get_transform(&self) -> CanvasTransform {
+        let [a, b, c, d, e, f] = self.state.lock().unwrap().transform.map(f64::from);
+        CanvasTransform { a, b, c, d, e, f }
+    }
+    fn put_image_data(&self, _: &[u8], _: u32, _: u32, _: i32, _: i32) {}
+    fn quadratic_curve_to(&self, _: f64, _: f64, _: f64, _: f64) {}
+    fn round_rect(&self, x: f64, y: f64, width: f64, height: f64, _: f64) {
+        self.rect(x, y, width, height);
+    }
+    fn set_direction(&self, _: &str) {}
+    fn set_fill_style_gradient(&self, _: &CanvasGradient) {}
+    fn set_fill_style_pattern(&self, _: &CanvasPattern) {}
+    fn set_filter(&self, _: &str) {}
+    fn set_global_composite_operation(&self, _: &str) {}
+    fn set_image_smoothing_enabled(&self, _: bool) {}
+    fn set_image_smoothing_quality(&self, _: &str) {}
+    fn set_letter_spacing(&self, _: &str) {}
+    fn set_line_cap(&self, _: &str) {}
+    fn set_line_join(&self, _: &str) {}
+    fn set_miter_limit(&self, _: f64) {}
+    fn set_stroke_style_gradient(&self, _: &CanvasGradient) {}
+    fn set_stroke_style_pattern(&self, _: &CanvasPattern) {}
+    fn set_word_spacing(&self, _: &str) {}
+    fn transform(&self, a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) {
+        let mut state = self.state.lock().unwrap();
+        let [ca, cb, cc, cd, ce, cf] = state.transform.map(f64::from);
+        state.transform = [
+            ca * a + cc * b,
+            cb * a + cd * b,
+            ca * c + cc * d,
+            cb * c + cd * d,
+            ca * e + cc * f + ce,
+            cb * e + cd * f + cf,
+        ]
+        .map(|value| value as f32);
+    }
+}
+
+struct InertGradient;
+
+impl Canvas2DGradient for InertGradient {
+    fn add_color_stop(&self, _: f64, _: &str) {}
+}
+
+impl NativeCanvas2D {
+    fn inert_gradient(&self) -> CanvasGradient {
+        CanvasGradient {
+            provider: self.provider.clone(),
+            handle: Arc::new(InertGradient),
+        }
     }
 }
 

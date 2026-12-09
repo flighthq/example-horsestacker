@@ -14,12 +14,12 @@ use crate::physics::{HORSE_HALF_HEIGHT, PASTURE_TOP_Y};
 
 pub struct CameraRig {
     pub controller: OrbitCameraController,
-    camera_stack_height: f32,
+    camera_stack_height: f64,
 }
 
 pub fn create_camera_rig() -> CameraRig {
     let controller = create_orbit_camera_controller(Some(&OrbitCameraControllerOptions {
-        azimuth: Some(std::f32::consts::FRAC_PI_2),
+        azimuth: Some(std::f64::consts::FRAC_PI_2),
         distance: Some(0.82),
         max_distance: Some(7.8),
         max_polar: None,
@@ -27,7 +27,7 @@ pub fn create_camera_rig() -> CameraRig {
         min_polar: Some(0.02),
         polar: Some(0.08),
         smooth_time: Some(0.2),
-        target: Some(create_vector3(STACK_X as f32, 0.1, STACK_Z as f32)),
+        target: Some(create_vector3(STACK_X, 0.1, STACK_Z)),
     }));
     CameraRig {
         controller,
@@ -36,7 +36,7 @@ pub fn create_camera_rig() -> CameraRig {
 }
 
 impl CameraRig {
-    pub const fn followed_height(&self) -> f32 {
+    pub const fn followed_height(&self) -> f64 {
         self.camera_stack_height
     }
 
@@ -53,27 +53,26 @@ impl CameraRig {
     pub fn update(
         &mut self,
         camera: &mut Camera3D,
-        delta_time: f32,
-        measured_height: f32,
+        delta_time: f64,
+        measured_height: f64,
         objects_dropped: u32,
     ) -> bool {
         let height = self.follow_stack_height(measured_height, delta_time);
         let rise = (height / 1.1).clamp(0.0, 1.0);
-        let herd_progress = (objects_dropped as f32 / 50.0).clamp(0.0, 1.0);
-        let resting_horse_top = PASTURE_TOP_Y as f32 + HORSE_HALF_HEIGHT as f32 * 1.2;
+        let herd_progress = (objects_dropped as f64 / 50.0).clamp(0.0, 1.0);
+        let resting_horse_top = PASTURE_TOP_Y + HORSE_HALF_HEIGHT * 1.2;
         let tan_half_fov = match &camera.projection {
             Projection::Perspective(projection) => (projection.read().unwrap().fov_y / 2.0).tan(),
             _ => 1.0,
         };
         let visible_half_height = self.controller.distance * tan_half_fov;
-        let pile_bottom_y = STACK_BASE_Y as f32 + PASTURE_TOP_Y as f32;
-        let headroom = CAMERA_EARLY_HEADROOM as f32 * (1.0 - rise);
-        let pile_top_y = STACK_BASE_Y as f32
-            + resting_horse_top.max(height + HORSE_HALF_HEIGHT as f32 * 0.2)
-            + headroom;
+        let pile_bottom_y = STACK_BASE_Y + PASTURE_TOP_Y;
+        let headroom = CAMERA_EARLY_HEADROOM * (1.0 - rise);
+        let pile_top_y =
+            STACK_BASE_Y + resting_horse_top.max(height + HORSE_HALF_HEIGHT * 0.2) + headroom;
         let pile_span = (pile_top_y - pile_bottom_y).max(0.0001);
         let desired_target_y =
-            (pile_bottom_y + pile_top_y) / 2.0 + CAMERA_TOP_BIAS as f32 * visible_half_height;
+            (pile_bottom_y + pile_top_y) / 2.0 + CAMERA_TOP_BIAS * visible_half_height;
         let moved = {
             let target = self.controller.target.read().unwrap();
             (desired_target_y - target.y).abs() > 0.001
@@ -82,29 +81,27 @@ impl CameraRig {
         {
             let mut target = self.controller.target.write().unwrap();
             target.y += (desired_target_y - target.y) * follow;
-            target.x += (STACK_X as f32 - target.x) * follow;
-            target.z = STACK_Z as f32;
+            target.x += (STACK_X - target.x) * follow;
+            target.z = STACK_Z;
         }
         self.controller.goal_azimuth =
-            std::f32::consts::FRAC_PI_2 + rise * 0.18 + herd_progress * 0.04;
+            std::f64::consts::FRAC_PI_2 + rise * 0.18 + herd_progress * 0.04;
         self.controller.goal_polar = 0.06 + 0.6 * rise.min(0.45) - 0.34 * (rise - 0.45).max(0.0);
-        let fill =
-            CAMERA_PILE_FILL as f32 + (CAMERA_PILE_FILL_AT_HEIGHT - CAMERA_PILE_FILL) as f32 * rise;
+        let fill = CAMERA_PILE_FILL + (CAMERA_PILE_FILL_AT_HEIGHT - CAMERA_PILE_FILL) * rise;
         self.controller.goal_distance = (pile_span / (2.0 * fill) / tan_half_fov)
-            .clamp(CAMERA_MIN_DISTANCE as f32, CAMERA_MAX_DISTANCE as f32);
+            .clamp(CAMERA_MIN_DISTANCE, CAMERA_MAX_DISTANCE);
         update_orbit_camera_controller(&mut self.controller, camera, delta_time);
         moved
     }
 
-    fn follow_stack_height(&mut self, measured: f32, delta_time: f32) -> f32 {
+    fn follow_stack_height(&mut self, measured: f64, delta_time: f64) -> f64 {
         let difference = measured - self.camera_stack_height;
-        if difference.abs() <= CAMERA_HEIGHT_DEADBAND as f32 {
+        if difference.abs() <= CAMERA_HEIGHT_DEADBAND {
             return self.camera_stack_height;
         }
-        let fall_rate =
-            CAMERA_HEIGHT_FALL_RATE as f32 + difference.abs() * CAMERA_HEIGHT_COLLAPSE_RATE as f32;
+        let fall_rate = CAMERA_HEIGHT_FALL_RATE + difference.abs() * CAMERA_HEIGHT_COLLAPSE_RATE;
         let limit = if difference > 0.0 {
-            CAMERA_HEIGHT_RISE_RATE as f32
+            CAMERA_HEIGHT_RISE_RATE
         } else {
             fall_rate
         } * delta_time;
