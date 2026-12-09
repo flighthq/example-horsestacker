@@ -51,7 +51,8 @@ showcase rather than merely producing the same visuals.
 cargo run --manifest-path rust-winit/Cargo.toml
 ```
 
-Both versions use the published Flight 0.6.0 packages.
+The TypeScript version uses the published Flight 0.6.0 packages. The Rust version is pinned to a
+Flight `develop` revision for native audio, which is not on crates.io yet.
 See [`rust-winit/README.md`](rust-winit/README.md) for the current port status and checks.
 
 ## Model credits

@@ -56,8 +56,11 @@ small amount of host-language adaptation needed by Flight's Rust API.
 
 ## Run
 
-Use the current stable Rust toolchain. Flight comes from crates.io, pinned to
-`flight-sdk` 0.6.0.
+Use the current stable Rust toolchain. Flight is pinned to `develop` revision
+`4b6f691af0f46589afee5903a307993d08ecec3c`, because native audio (`flight-host-cpal` and
+`flight-host-audio-codecs`) is not published to crates.io yet. Move back to a crates.io version
+once a release includes them. On Linux, audio needs the ALSA development package
+(`libasound2-dev` or `alsa-lib-devel`).
 
 ```bash
 cargo run --manifest-path rust-winit/Cargo.toml
